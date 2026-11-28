@@ -209,6 +209,7 @@ export function VerseRow({
         onClose={() => setActiveId(null)}
         anchorRef={anchorRef}
         label="Word details"
+        width={340}
       >
         {activeWord && (
           <WordTooltip

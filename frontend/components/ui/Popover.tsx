@@ -77,6 +77,17 @@ export function Popover({
     };
   }, [open, isMobile, anchorRef, width]);
 
+  // On phones the sheet covers the lower part of the screen: bring the anchor
+  // (e.g. the tapped word) into the upper third so its verse stays readable.
+  useEffect(() => {
+    if (!open || !isMobile) return;
+    const rect = anchorRef.current?.getBoundingClientRect();
+    if (!rect) return;
+    const target = window.innerHeight * 0.28;
+    const delta = rect.top - target;
+    if (Math.abs(delta) > 24) window.scrollBy({ top: delta, behavior: "smooth" });
+  }, [open, isMobile, anchorRef]);
+
   // Esc to close + move focus into the panel.
   useEffect(() => {
     if (!open) return;
@@ -106,8 +117,8 @@ export function Popover({
       className={cn(
         "border border-border bg-surface text-fg shadow-lg",
         isMobile
-          ? "fixed inset-x-0 bottom-0 z-50 max-h-[80vh] overflow-y-auto rounded-t-2xl p-4"
-          : "fixed z-50 rounded-lg p-3",
+          ? "fixed inset-x-0 bottom-0 z-50 max-h-[62vh] overflow-y-auto rounded-t-2xl p-4 pb-[max(1rem,env(safe-area-inset-bottom))]"
+          : "fixed z-50 rounded-xl p-4",
       )}
       style={
         isMobile
@@ -136,7 +147,7 @@ export function Popover({
       <div
         className={cn(
           "fixed inset-0 z-40",
-          isMobile && "bg-black/40",
+          isMobile && "bg-black/20",
         )}
         onClick={onClose}
         aria-hidden="true"
