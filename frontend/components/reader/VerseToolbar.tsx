@@ -22,11 +22,40 @@ export function VerseToolbar({ verse }: { verse: Verse }) {
   const isPlaying = audio.currentId === verse.id && audio.playing;
 
   const btn =
-    "rounded px-2 py-1 text-xs text-muted hover:bg-waraq/20 hover:text-fg";
+    "inline-flex min-h-[32px] items-center rounded-md px-2.5 py-1 text-xs font-medium text-muted transition-colors hover:bg-surface-2 hover:text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent aria-pressed:text-gold-ink";
+
+  const [copied, setCopied] = useState(false);
+  async function copyVerse() {
+    // Arabic exactly as sourced, then translations, then the reference.
+    const lines = [
+      verse.text_uthmani,
+      ...verse.translations.map((t) => t.text),
+      `— Quran ${verse.verse_key}`,
+    ];
+    try {
+      await navigator.clipboard.writeText(lines.join("\n\n"));
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 1500);
+    } catch {
+      setCopied(false);
+    }
+  }
+
+  // On hover-capable screens the actions stay out of the way until the verse
+  // is hovered or focused (or a panel is open); on touch they are always shown.
+  const reveal =
+    panel === "none"
+      ? "[@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-hover:opacity-100 group-focus-within:opacity-100"
+      : "";
 
   return (
     <div className="mt-3">
-      <div className="flex flex-wrap items-center gap-1">
+      <div
+        className={`flex flex-wrap items-center gap-0.5 transition-opacity ${reveal}`}
+      >
+        <span className="mr-1 font-mono text-xs tabular-nums text-gold-ink">
+          {verse.verse_key}
+        </span>
         {/* Bookmark */}
         {user ? (
           <button
@@ -35,11 +64,11 @@ export function VerseToolbar({ verse }: { verse: Verse }) {
             aria-pressed={bookmarked}
             title={bookmarked ? "Remove bookmark" : "Bookmark"}
           >
-            {bookmarked ? "★ Bookmarked" : "☆ Bookmark"}
+            {bookmarked ? "Bookmarked" : "Bookmark"}
           </button>
         ) : (
           <Link href="/account" className={btn} title="Sign in to bookmark">
-            ☆ Bookmark
+            Bookmark
           </Link>
         )}
 
@@ -48,8 +77,13 @@ export function VerseToolbar({ verse }: { verse: Verse }) {
           onClick={() => audio.toggle(verse.id)}
           className={btn}
           title="Play recitation"
+          aria-pressed={isPlaying}
         >
-          {isPlaying ? "❚❚ Pause" : "▶ Listen"}
+          {isPlaying ? "Pause" : "Listen"}
+        </button>
+
+        <button onClick={copyVerse} className={btn} title="Copy verse">
+          {copied ? "Copied" : "Copy"}
         </button>
 
         {/* Note */}
@@ -59,11 +93,11 @@ export function VerseToolbar({ verse }: { verse: Verse }) {
             className={btn}
             title="Note"
           >
-            {note ? "✎ Note" : "✎ Add note"}
+            {note ? "Edit note" : "Note"}
           </button>
         ) : (
           <Link href="/account" className={btn} title="Sign in to take notes">
-            ✎ Add note
+            Note
           </Link>
         )}
 
@@ -72,8 +106,9 @@ export function VerseToolbar({ verse }: { verse: Verse }) {
           onClick={() => setPanel((p) => (p === "tafsir" ? "none" : "tafsir"))}
           className={btn}
           title="Tafsir (Ibn Kathir)"
+          aria-pressed={panel === "tafsir"}
         >
-          📖 Tafsir
+          Tafsir
         </button>
 
         {/* Related verses (semantic cross-reference) */}
@@ -81,8 +116,9 @@ export function VerseToolbar({ verse }: { verse: Verse }) {
           onClick={() => setPanel((p) => (p === "related" ? "none" : "related"))}
           className={btn}
           title="Semantically related verses"
+          aria-pressed={panel === "related"}
         >
-          🔗 Related
+          Related
         </button>
       </div>
 

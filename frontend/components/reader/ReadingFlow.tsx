@@ -8,18 +8,13 @@ import type { Verse } from "@/lib/api/types";
 import { useAuth } from "@/lib/auth/AuthContext";
 import { useReaderSettings } from "@/lib/reader/ReaderSettings";
 
+import { AyahMarker } from "./AyahMarker";
 import { useReaderAudio } from "./ReaderAudio";
 
 // Shared localStorage key so the reading-mode preference persists across the
 // surah, juzʾ, and page readers.
 export const READING_MODE_KEY = "quranlytics:reading";
 
-const AR_DIGITS = "٠١٢٣٤٥٦٧٨٩";
-const toArabicNumber = (n: number) =>
-  String(n)
-    .split("")
-    .map((d) => AR_DIGITS[Number(d)] ?? d)
-    .join("");
 
 // Group verses into the mushaf pages they belong to. Because every verse carries
 // its printed page_number, each group begins and ends on a verse boundary —
@@ -47,8 +42,8 @@ function VerseMeaning({
   const id = verse.translations.find((t) => t.language === "id");
   return (
     <div className="space-y-1">
-      {show !== "id" && en && <p className="text-sm text-fg">{en.text}</p>}
-      {show !== "en" && id && <p className="text-sm text-muted">{id.text}</p>}
+      {show !== "id" && en && <p className="translation text-fg">{en.text}</p>}
+      {show !== "en" && id && <p className="translation text-muted">{id.text}</p>}
     </div>
   );
 }
@@ -111,9 +106,7 @@ function FlowAyah({ verse, tappable }: { verse: Verse; tappable: boolean }) {
         title={tappable ? "Tap for translation" : undefined}
       >
         {verse.text_uthmani}
-        <span className="mx-1.5 inline-flex h-8 w-8 items-center justify-center rounded-full border border-waraq align-middle text-base text-gold-ink">
-          {toArabicNumber(verse.number)}
-        </span>{" "}
+        <AyahMarker n={verse.number} className="mx-[0.25em]" />{" "}
       </span>
       {tappable && (
         <Popover
@@ -164,7 +157,7 @@ export function ReadingFlow({ verses }: { verses: Verse[] }) {
             <div className="mt-6 space-y-4 border-t border-border pt-4">
               {pageVerses.map((v) => (
                 <div key={v.id} className="flex gap-3">
-                  <span className="mt-0.5 shrink-0 font-mono text-xs text-muted">
+                  <span className="mt-1 w-12 shrink-0 font-mono text-xs tabular-nums text-gold-ink">
                     {v.verse_key}
                   </span>
                   <VerseMeaning verse={v} show={translations} />

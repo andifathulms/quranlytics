@@ -8,6 +8,7 @@ import { api } from "@/lib/api/client";
 import type { TajwidSegment, Verse, Word } from "@/lib/api/types";
 import { useAuth } from "@/lib/auth/AuthContext";
 
+import { AyahMarker } from "./AyahMarker";
 import { useReaderAudio } from "./ReaderAudio";
 import { VerseToolbar } from "./VerseToolbar";
 import { WordTooltip } from "./WordTooltip";
@@ -108,18 +109,11 @@ export function VerseRow({
     <article
       ref={articleRef}
       id={`${verse.surah_number}-${verse.number}`}
-      className={`scroll-mt-20 rounded-lg border-b border-border px-3 py-6 transition-colors ${
-        isPlaying ? "bg-waraq/10 ring-1 ring-waraq/40" : ""
+      aria-label={`Verse ${verse.verse_key}`}
+      className={`group scroll-mt-24 rounded-lg border-b border-border px-3 py-6 transition-colors ${
+        isPlaying ? "bg-waraq/10 shadow-[inset_3px_0_0_var(--color-gold)]" : ""
       }`}
     >
-      <div className="mb-2 flex items-center gap-2">
-        <span className="rounded-full bg-waraq/20 px-2 py-0.5 font-mono text-xs text-gold-ink">
-          {verse.verse_key}
-        </span>
-        {isPlaying && (
-          <span className="text-xs text-accent">▶ playing</span>
-        )}
-      </div>
 
       {/* Arabic — RTL. Colour-coded (tajwīd) spans, or clickable words.
           In ḥifẓ hide-mode it's blurred until tapped (recall self-test). */}
@@ -135,7 +129,7 @@ export function VerseRow({
       )}
       <div
         dir="rtl"
-        className={`flex flex-wrap justify-end gap-x-2 gap-y-3 text-right transition ${
+        className={`quran-verse flex flex-wrap items-center justify-start gap-x-[0.28em] text-right transition ${
           concealed ? "select-none blur-md" : ""
         }`}
         aria-hidden={concealed}
@@ -161,7 +155,8 @@ export function VerseRow({
                 anchorRef.current = e.currentTarget;
                 setActiveId(activeId === w.id ? null : w.id);
               }}
-              className={`rounded px-1 transition-colors hover:bg-waraq/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
+              aria-expanded={activeId === w.id}
+              className={`rounded-md px-[0.06em] transition-colors hover:bg-waraq/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent aria-expanded:bg-waraq/20 aria-expanded:shadow-[inset_0_-2px_0_var(--color-gold)] ${
                 isHl(w) ? "bg-waraq/40 ring-1 ring-waraq" : ""
               }`}
             >
@@ -175,6 +170,7 @@ export function VerseRow({
             {verse.text_uthmani}
           </ArabicText>
         )}
+        <AyahMarker n={verse.number} />
       </div>
       </div>
 
@@ -194,23 +190,18 @@ export function VerseRow({
         )}
       </Popover>
 
-      {/* Translations — side by side. */}
-      <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2">
+      {/* Translations — side by side. Translator attribution is shown once
+          above the verse list, not repeated on every verse. */}
+      <div className="mt-3 grid grid-cols-1 gap-x-8 gap-y-2 md:grid-cols-2">
         {en && (
-          <div>
-            <div className="text-xs font-semibold uppercase tracking-wide text-muted">
-              English · {en.translator}
-            </div>
-            <p className="text-sm text-fg">{en.text}</p>
-          </div>
+          <p className="translation text-fg" lang="en">
+            {en.text}
+          </p>
         )}
         {id && (
-          <div>
-            <div className="text-xs font-semibold uppercase tracking-wide text-muted">
-              Indonesia · {id.translator}
-            </div>
-            <p className="text-sm text-fg">{id.text}</p>
-          </div>
+          <p className="translation text-muted" lang="id">
+            {id.text}
+          </p>
         )}
       </div>
 

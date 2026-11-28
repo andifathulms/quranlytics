@@ -165,6 +165,11 @@ export function ReaderVerses({
 
   const active = on && Boolean(data);
 
+  // Translator credit, shown once above the verse list instead of on every verse.
+  const attribution = (verses[0]?.translations ?? [])
+    .map((t) => `${t.language === "id" ? "Indonesian" : "English"}: ${t.translator}`)
+    .join(" · ");
+
   return (
     <ReaderAudioProvider verses={verses}>
       <div ref={fs.ref} className="reader-immersive">
@@ -307,7 +312,10 @@ export function ReaderVerses({
       ) : reading ? (
         <ReadingFlow verses={visible} />
       ) : (
-        <section>
+        <section aria-label="Verses">
+          {attribution && (
+            <p className="mb-1 px-3 text-xs text-muted">{attribution}</p>
+          )}
           {visible.map((v, i) => {
             const prev = i > 0 ? visible[i - 1] : null;
             // A rukūʿ boundary: this verse opens a new thematic paragraph.
