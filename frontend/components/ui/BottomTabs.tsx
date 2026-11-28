@@ -72,7 +72,7 @@ export function BottomTabs() {
     },
     {
       label: "Review",
-      href: "/saved",
+      href: "/review",
       match: starts(REVIEW_PREFIXES),
       icon: icon(
         <>

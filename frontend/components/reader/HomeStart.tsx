@@ -6,6 +6,7 @@ import { useEffect, useState } from "react";
 import { ArabicText } from "@/components/ui/ArabicText";
 import type { Surah } from "@/lib/api/types";
 import { useAuth } from "@/lib/auth/AuthContext";
+import { useHifz } from "@/lib/hooks/useHifz";
 
 // Surahs many people return to. A curated list of reading habits, not an
 // analytics claim. Al-Kahf is surfaced first on Fridays.
@@ -57,14 +58,11 @@ function Stat({
 
 // The top of the home page: a personal starting point. Signed-in readers see
 // where they stopped and today's goal; everyone gets one-tap quick picks.
-export function HomeStart({
-  surahs,
-  reviewSlot,
-}: {
-  surahs: Surah[];
-  reviewSlot?: React.ReactNode;
-}) {
+export function HomeStart({ surahs }: { surahs: Surah[] }) {
   const { user, ready, progress } = useAuth();
+  const hifz = useHifz(Boolean(user));
+  const due = hifz.meta?.due_count ?? 0;
+  const memorizing = hifz.meta?.total ?? 0;
   const [isFriday, setIsFriday] = useState(false);
   useEffect(() => setIsFriday(new Date().getDay() === 5), []);
 
@@ -149,7 +147,28 @@ export function HomeStart({
           >
             {progress.today_ayahs} / {progress.daily_goal}
           </Stat>
-          {reviewSlot}
+          <Link
+            href="/review"
+            className="flex items-center justify-between gap-3 rounded-xl border border-border bg-surface p-4 transition-colors hover:border-accent/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+          >
+            <span className="min-w-0">
+              <span className="block font-display text-xl font-semibold tabular-nums">
+                {memorizing === 0 ? "Memorize" : due}
+              </span>
+              <span className="block text-xs text-muted">
+                {memorizing === 0
+                  ? "Switch any surah to Memorize to start"
+                  : due === 0
+                    ? `Nothing due · ${memorizing} memorizing`
+                    : `ayah${due === 1 ? "" : "s"} due for review`}
+              </span>
+            </span>
+            {due > 0 && (
+              <span className="shrink-0 rounded-full bg-fg px-3 py-1.5 text-xs font-medium text-bg">
+                Start review
+              </span>
+            )}
+          </Link>
           <Stat label={`reading streak · best ${progress.longest_streak}`}>
             {progress.streak_count} {progress.streak_count === 1 ? "day" : "days"}
           </Stat>

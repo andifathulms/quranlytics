@@ -43,8 +43,13 @@ export const NAV_GROUPS: NavGroup[] = [
   },
   {
     label: "Review",
-    href: "/saved",
+    href: "/review",
     items: [
+      {
+        href: "/review",
+        label: "Memorization review",
+        description: "Ayahs due for revision, scheduled by how well you knew them.",
+      },
       {
         href: "/saved",
         label: "Bookmarks & notes",
