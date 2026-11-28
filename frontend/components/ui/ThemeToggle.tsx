@@ -17,7 +17,7 @@ export function ThemeToggle() {
       onClick={cycle}
       aria-label={`Theme: ${title}. Switch to ${next} mode.`}
       title={`${title} — tap for ${next}`}
-      className="rounded p-1 text-base text-parchment/70 hover:text-waraq focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-waraq focus-visible:ring-offset-2 focus-visible:ring-offset-lapis"
+      className="rounded p-1 text-base text-muted hover:text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
     >
       {icon}
     </button>

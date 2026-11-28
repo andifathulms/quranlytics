@@ -33,8 +33,8 @@ function DesktopNav({ pathname }: { pathname: string }) {
               key={group.label}
               href={group.items[0].href}
               className={cn(
-                "rounded px-3 py-1.5 text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-waraq focus-visible:ring-offset-2 focus-visible:ring-offset-lapis",
-                active ? "text-waraq" : "text-parchment/80 hover:text-waraq",
+                "rounded px-3 py-1.5 text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg",
+                active ? "font-medium text-fg" : "text-muted hover:text-fg",
               )}
             >
               {group.label}
@@ -45,8 +45,8 @@ function DesktopNav({ pathname }: { pathname: string }) {
           <div key={group.label} className="group relative">
             <button
               className={cn(
-                "rounded px-3 py-1.5 text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-waraq focus-visible:ring-offset-2 focus-visible:ring-offset-lapis",
-                active ? "text-waraq" : "text-parchment/80 hover:text-waraq",
+                "rounded px-3 py-1.5 text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg",
+                active ? "font-medium text-fg" : "text-muted hover:text-fg",
               )}
               aria-haspopup="true"
             >
@@ -95,11 +95,11 @@ export function Header() {
   const pathname = usePathname();
 
   return (
-    <header className="border-b border-border bg-lapis text-parchment">
+    <header className="border-b border-border bg-bg text-fg">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3">
         <Link
           href="/"
-          className="font-display text-xl text-waraq focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-waraq focus-visible:ring-offset-2 focus-visible:ring-offset-lapis"
+          className="font-display text-xl font-semibold text-gold-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
         >
           Quranlytics
         </Link>
@@ -110,7 +110,7 @@ export function Header() {
           <GlobalSearch />
           <ThemeToggle />
           <div className="hidden md:block">
-            <AuthMenu />
+            <AuthMenu variant="surface" />
           </div>
           <MobileNav pathname={pathname} />
         </div>

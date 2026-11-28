@@ -77,11 +77,11 @@ export function GlobalSearch() {
       <button
         onClick={() => setOpen(true)}
         aria-label="Search (press /)"
-        className="flex items-center gap-2 rounded-md border border-parchment/20 px-2.5 py-1 text-sm text-parchment/70 hover:text-waraq focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-waraq focus-visible:ring-offset-2 focus-visible:ring-offset-lapis"
+        className="flex items-center gap-2 rounded-md border border-border bg-surface px-2.5 py-1 text-sm text-muted hover:border-accent/60 hover:text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
       >
         <span aria-hidden="true">⌕</span>
         <span className="hidden sm:inline">Search</span>
-        <kbd className="hidden rounded bg-parchment/10 px-1 text-xs sm:inline">
+        <kbd className="hidden rounded bg-surface-2 px-1 text-xs sm:inline">
           /
         </kbd>
       </button>

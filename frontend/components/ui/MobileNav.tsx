@@ -43,7 +43,7 @@ export function MobileNav({ pathname }: { pathname: string }) {
         onClick={() => setOpen(true)}
         aria-label="Open menu"
         aria-expanded={open}
-        className="rounded p-1.5 text-parchment/80 hover:text-waraq focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-waraq focus-visible:ring-offset-2 focus-visible:ring-offset-lapis"
+        className="rounded p-1.5 text-muted hover:text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
       >
         <span aria-hidden="true" className="block text-xl leading-none">
           ☰
@@ -62,7 +62,7 @@ export function MobileNav({ pathname }: { pathname: string }) {
             className="absolute right-0 top-0 flex h-full w-80 max-w-[85vw] flex-col overflow-y-auto bg-surface p-5 shadow-xl"
           >
             <div className="mb-4 flex items-center justify-between">
-              <span className="font-display text-lg text-gold">Menu</span>
+              <span className="font-display text-lg text-gold-ink">Menu</span>
               <button
                 onClick={() => setOpen(false)}
                 aria-label="Close menu"
