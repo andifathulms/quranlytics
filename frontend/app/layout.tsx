@@ -19,6 +19,8 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"),
   applicationName: "Quranlytics",
+  openGraph: { siteName: "Quranlytics", type: "website" },
+  twitter: { card: "summary_large_image" },
   title: "Quranlytics — Read. Understand. Memorize.",
   description:
     "Read the Quran in Arabic with English and Indonesian translations, word-by-word meaning and recitation; memorize with spaced review; and study its words, roots and structure.",
