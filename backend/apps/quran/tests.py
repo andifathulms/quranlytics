@@ -37,6 +37,21 @@ class TestSurahAPI:
         langs = {t["language"] for t in data[0]["translations"]}
         assert langs == {"en", "id"}
 
+    def test_surah_verses_omit_words_by_default(self, api, words):
+        data = api.get("/api/v1/surahs/1/verses/").json()["data"]
+        assert "words" not in data[0]
+
+    def test_surah_verses_include_words_on_request(self, api, words):
+        res = api.get("/api/v1/surahs/1/verses/?words=1")
+        assert res.status_code == 200
+        verse = res.json()["data"][0]
+        positions = [w["position"] for w in verse["words"]]
+        assert positions == sorted(positions) and len(positions) == len(words)
+        # Word text is returned verbatim, in order.
+        assert [w["arabic"] for w in verse["words"]] == [
+            w.arabic for w in sorted(words, key=lambda w: w.position)
+        ]
+
 
 class TestJuzAPI:
     def test_juz_verses(self, api, verse):

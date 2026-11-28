@@ -67,8 +67,15 @@ class SurahVersesView(ListAPIView):
     jump-to-verse, all of which need the whole surah present in the DOM.
     """
 
-    serializer_class = VerseSerializer
     pagination_class = None
+
+    def _with_words(self) -> bool:
+        # ?words=1 includes each verse's words (word-by-word glosses, ḥifẓ
+        # word masking) in one round trip instead of one request per verse.
+        return self.request.query_params.get("words") in ("1", "true")
+
+    def get_serializer_class(self):
+        return VerseDetailSerializer if self._with_words() else VerseSerializer
 
     def get_queryset(self):
         number = self.kwargs["number"]
@@ -78,7 +85,7 @@ class SurahVersesView(ListAPIView):
             if order == "revelation"
             else ["surah__number", "number"]
         )
-        return (
+        qs = (
             Verse.objects.filter(surah__number=number)
             .select_related("surah")
             .prefetch_related(
@@ -86,6 +93,16 @@ class SurahVersesView(ListAPIView):
             )
             .order_by(*ordering)
         )
+        if self._with_words():
+            qs = qs.prefetch_related(
+                Prefetch(
+                    "words",
+                    queryset=Word.objects.select_related("root")
+                    .prefetch_related("segments")
+                    .order_by("position"),
+                )
+            )
+        return qs
 
     def list(self, request, *args, **kwargs):
         data = self.get_serializer(self.get_queryset(), many=True).data
