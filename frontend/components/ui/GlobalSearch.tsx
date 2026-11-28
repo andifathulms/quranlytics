@@ -8,6 +8,8 @@ import { ArabicKeyboard } from "@/components/analytics/ArabicKeyboard";
 import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
 
+import { OPEN_SEARCH_EVENT } from "./BottomTabs";
+
 const ARABIC = /[؀-ۿ]/;
 
 // Resolve a query to a destination route.
@@ -56,8 +58,14 @@ export function GlobalSearch() {
       }
       if (e.key === "Escape") setOpen(false);
     }
+    // The phone tab bar's Search tab opens the dialog via this event.
+    const onOpen = () => setOpen(true);
     document.addEventListener("keydown", onKey);
-    return () => document.removeEventListener("keydown", onKey);
+    window.addEventListener(OPEN_SEARCH_EVENT, onOpen);
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      window.removeEventListener(OPEN_SEARCH_EVENT, onOpen);
+    };
   }, []);
 
   useEffect(() => {

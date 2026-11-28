@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 
 import { cn } from "@/lib/cn";
 import { NAV_GROUPS } from "@/lib/nav";
-import type { NavGroup } from "@/lib/nav";
+import type { NavGroup, NavItem } from "@/lib/nav";
 
 import { AuthMenu } from "./AuthMenu";
 import { GlobalSearch } from "./GlobalSearch";
@@ -19,6 +19,18 @@ function isGroupActive(group: NavGroup, pathname: string): boolean {
       item.href === pathname ||
       (item.href !== "/" && pathname.startsWith(item.href)),
   );
+}
+
+// Split a group's items into [section, items] pairs, preserving order.
+function sectionsOf(items: NavItem[]): [string, NavItem[]][] {
+  const out: [string, NavItem[]][] = [];
+  for (const item of items) {
+    const key = item.section ?? "";
+    const last = out[out.length - 1];
+    if (last && last[0] === key) last[1].push(item);
+    else out.push([key, [item]]);
+  }
+  return out;
 }
 
 function DesktopNav({ pathname }: { pathname: string }) {
@@ -41,8 +53,29 @@ function DesktopNav({ pathname }: { pathname: string }) {
             </Link>
           );
         }
+        const sections = sectionsOf(group.items);
+        const wide = sections.length > 1;
+        const renderItem = (item: NavItem) => {
+          const itemActive = item.href === pathname;
+          return (
+            <li key={item.href}>
+              <Link
+                href={item.href}
+                className={cn(
+                  "block rounded-md px-3 py-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent",
+                  itemActive ? "bg-surface-2" : "hover:bg-surface-2",
+                )}
+              >
+                <span className="block text-sm font-medium text-fg">{item.label}</span>
+                <span className="block text-xs text-muted">{item.description}</span>
+              </Link>
+            </li>
+          );
+        };
         return (
-          <div key={group.label} className="group relative">
+          // Wide (sectioned) menus anchor to the header container, not the
+          // button, so the multi-column panel never runs off-screen.
+          <div key={group.label} className={cn("group", !wide && "relative")}>
             <button
               className={cn(
                 "rounded px-3 py-1.5 text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg",
@@ -56,33 +89,27 @@ function DesktopNav({ pathname }: { pathname: string }) {
               </span>
             </button>
             <div
-              className="invisible absolute left-0 top-full z-40 min-w-[16rem] pt-2 opacity-0 transition-opacity group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100"
+              className={cn(
+                "invisible absolute top-full z-40 pt-2 opacity-0 transition-opacity group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100",
+                wide ? "inset-x-4" : "left-0 min-w-[16rem]",
+              )}
             >
-              <ul className="rounded-lg border border-border bg-surface p-2 shadow-lg">
-                {group.items.map((item) => {
-                  const itemActive = item.href === pathname;
-                  return (
-                    <li key={item.href}>
-                      <Link
-                        href={item.href}
-                        className={cn(
-                          "block rounded-md px-3 py-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent",
-                          itemActive
-                            ? "bg-surface-2"
-                            : "hover:bg-surface-2",
-                        )}
-                      >
-                        <span className="block text-sm font-medium text-fg">
-                          {item.label}
-                        </span>
-                        <span className="block text-xs text-muted">
-                          {item.description}
-                        </span>
-                      </Link>
-                    </li>
-                  );
-                })}
-              </ul>
+              {wide ? (
+                <div className="grid grid-cols-3 gap-2 rounded-xl border border-border bg-surface p-3 shadow-lg">
+                  {sections.map(([title, items]) => (
+                    <div key={title}>
+                      <p className="px-3 pb-1 pt-1 text-[0.7rem] font-semibold uppercase tracking-wider text-muted">
+                        {title}
+                      </p>
+                      <ul>{items.map(renderItem)}</ul>
+                    </div>
+                  ))}
+                </div>
+              ) : (
+                <ul className="rounded-lg border border-border bg-surface p-2 shadow-lg">
+                  {group.items.map(renderItem)}
+                </ul>
+              )}
             </div>
           </div>
         );
@@ -96,7 +123,7 @@ export function Header() {
 
   return (
     <header className="border-b border-border bg-bg text-fg">
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3">
+      <div className="relative mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3">
         <Link
           href="/"
           className="font-display text-xl font-semibold text-gold-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg"

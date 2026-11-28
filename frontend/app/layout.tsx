@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 
+import { BottomTabs } from "@/components/ui/BottomTabs";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { Header } from "@/components/ui/Header";
 import { SkipLink } from "@/components/ui/SkipLink";
@@ -27,14 +28,15 @@ export default function RootLayout({
         <Providers>
           <SkipLink />
           <Header />
-          <main id="main" className="mx-auto max-w-6xl px-4 py-8">
+          <main id="main" className="mx-auto max-w-6xl px-4 pb-24 pt-6 md:pb-10 md:pt-8">
             <Breadcrumbs />
             {children}
           </main>
-          <footer className="border-t border-border py-6 text-center text-xs text-muted">
+          <footer className="border-t border-border px-4 pb-24 pt-6 text-center text-xs text-muted md:pb-6">
             Quranic text rendered exactly as sourced · Read the Quran. Understand
             its patterns. Discover its miracles.
           </footer>
+          <BottomTabs />
         </Providers>
       </body>
     </html>
