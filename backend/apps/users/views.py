@@ -1,4 +1,4 @@
-"""Auth + bookmark/note views."""
+"""Auth, bookmark/note, reading-progress and ḥifẓ review views."""
 from __future__ import annotations
 
 from datetime import timedelta
@@ -11,9 +11,14 @@ from rest_framework.views import APIView
 from apps.common.envelope import envelope
 from apps.common.throttles import RegisterRateThrottle
 
-from .models import Bookmark, Note, ReadingState
+from apps.quran.models import Verse
+from apps.quran.serializers import VerseDetailSerializer
+
+from .hifz import GRADES, next_interval
+from .models import Bookmark, HifzCard, Note, ReadingState
 from .serializers import (
     BookmarkSerializer,
+    HifzCardSerializer,
     NoteSerializer,
     ReadingStateSerializer,
     RegisterSerializer,
@@ -189,3 +194,121 @@ class NoteDetailView(generics.RetrieveUpdateDestroyAPIView):
     def destroy(self, request, *args, **kwargs):
         self.perform_destroy(self.get_object())
         return envelope({"deleted": True})
+
+
+def _hifz_cards(user):
+    return HifzCard.objects.filter(user=user).select_related("verse__surah")
+
+
+def _hifz_meta(user) -> dict:
+    cards = HifzCard.objects.filter(user=user)
+    today = timezone.localdate()
+    return {
+        "total": cards.count(),
+        "due_count": cards.filter(due_date__lte=today).count(),
+    }
+
+
+class HifzListView(APIView):
+    """GET /hifz/ — every verse the user is memorizing, soonest due first.
+
+    meta carries {total, due_count} so the home page can show the queue size
+    without loading the list.
+    """
+
+    permission_classes = [permissions.IsAuthenticated]
+
+    def get(self, request):
+        cards = _hifz_cards(request.user)
+        if request.query_params.get("due") in ("1", "true"):
+            cards = cards.filter(due_date__lte=timezone.localdate())
+        return envelope(
+            HifzCardSerializer(cards, many=True).data, meta=_hifz_meta(request.user)
+        )
+
+
+class HifzDueView(APIView):
+    """GET /hifz/due/?limit=20 — due cards with full verse data (text,
+    translations, words) for a review session. Overdue cards come first."""
+
+    permission_classes = [permissions.IsAuthenticated]
+    MAX_LIMIT = 50
+
+    def get(self, request):
+        try:
+            limit = int(request.query_params.get("limit", 20))
+        except ValueError:
+            limit = 20
+        limit = max(1, min(limit, self.MAX_LIMIT))
+        cards = list(
+            _hifz_cards(request.user)
+            .filter(due_date__lte=timezone.localdate())
+            .prefetch_related(
+                "verse__translations", "verse__words__root", "verse__words__segments"
+            )[:limit]
+        )
+        data = [
+            {**HifzCardSerializer(c).data, "verse": VerseDetailSerializer(c.verse).data}
+            for c in cards
+        ]
+        return envelope(data, meta=_hifz_meta(request.user))
+
+
+class HifzReviewView(APIView):
+    """POST /hifz/review/ {verse_id, grade} — record a recall grade and
+    schedule the next review. Creates the card on first review."""
+
+    permission_classes = [permissions.IsAuthenticated]
+
+    def post(self, request):
+        grade = request.data.get("grade")
+        try:
+            verse_id = int(request.data["verse_id"])
+        except (KeyError, TypeError, ValueError):
+            return envelope(
+                errors=[{"message": "Provide integer 'verse_id'."}],
+                status=status.HTTP_400_BAD_REQUEST,
+            )
+        if grade not in GRADES:
+            return envelope(
+                errors=[{"message": f"grade must be one of: {', '.join(GRADES)}."}],
+                status=status.HTTP_400_BAD_REQUEST,
+            )
+        if not Verse.objects.filter(pk=verse_id).exists():
+            return envelope(
+                errors=[{"message": "Verse not found."}],
+                status=status.HTTP_404_NOT_FOUND,
+            )
+
+        today = timezone.localdate()
+        card, _ = HifzCard.objects.get_or_create(
+            user=request.user, verse_id=verse_id, defaults={"due_date": today}
+        )
+        interval = next_interval(card.interval_days, card.reps, grade)
+        card.interval_days = interval
+        card.due_date = today + timedelta(days=interval)
+        card.last_grade = grade
+        card.last_reviewed_at = timezone.now()
+        if grade == "again":
+            card.lapses += 1
+            card.reps = 0
+        else:
+            card.reps += 1
+        card.save()
+        card = _hifz_cards(request.user).get(pk=card.pk)
+        return envelope(HifzCardSerializer(card).data, meta=_hifz_meta(request.user))
+
+
+class HifzCardDeleteView(APIView):
+    """DELETE /hifz/{verse_id}/ — stop reviewing a verse."""
+
+    permission_classes = [permissions.IsAuthenticated]
+
+    def delete(self, request, verse_id: int):
+        deleted, _ = HifzCard.objects.filter(user=request.user, verse_id=verse_id).delete()
+        if not deleted:
+            return envelope(
+                errors=[{"message": "Not in your review list."}],
+                status=status.HTTP_404_NOT_FOUND,
+            )
+        return Response(status=status.HTTP_204_NO_CONTENT)

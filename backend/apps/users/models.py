@@ -91,3 +91,40 @@ class ReadingHistory(models.Model):
     class Meta:
         ordering = ["-read_at"]
         verbose_name_plural = "Reading history"
+
+
+class HifzCard(models.Model):
+    """Spaced-repetition state for one verse a user is memorizing.
+
+    Created the first time the user grades their recall of the verse; each
+    later grade reschedules it (see apps.users.hifz.next_interval).
+    """
+
+    GRADE_CHOICES = [
+        ("again", "Again"),
+        ("hard", "Hard"),
+        ("good", "Good"),
+        ("easy", "Easy"),
+    ]
+
+    user = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        related_name="hifz_cards",
+    )
+    verse = models.ForeignKey(Verse, on_delete=models.CASCADE, related_name="+")
+    interval_days = models.PositiveIntegerField(default=0)
+    reps = models.PositiveIntegerField(default=0)  # successful reviews
+    lapses = models.PositiveIntegerField(default=0)  # times graded "again"
+    last_grade = models.CharField(max_length=5, choices=GRADE_CHOICES, blank=True)
+    due_date = models.DateField()
+    last_reviewed_at = models.DateTimeField(null=True, blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        unique_together = ("user", "verse")
+        ordering = ["due_date", "verse__surah__number", "verse__number"]
+        indexes = [models.Index(fields=["user", "due_date"])]
+
+    def __str__(self) -> str:
+        return f"{self.user} · {self.verse} · due {self.due_date}"

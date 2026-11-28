@@ -7,7 +7,7 @@ from rest_framework import serializers
 
 from apps.quran.models import Surah
 
-from .models import Bookmark, Note, ReadingState
+from .models import Bookmark, HifzCard, Note, ReadingState
 
 User = get_user_model()
 
@@ -126,3 +126,25 @@ def effective_streak(state: ReadingState) -> int:
     ):
         return state.streak_count
     return 0
+
+
+class HifzCardSerializer(serializers.ModelSerializer):
+    verse_id = serializers.IntegerField(source="verse.id", read_only=True)
+    verse_key = serializers.CharField(source="verse.key", read_only=True)
+    surah_number = serializers.IntegerField(source="verse.surah.number", read_only=True)
+    verse_number = serializers.IntegerField(source="verse.number", read_only=True)
+
+    class Meta:
+        model = HifzCard
+        fields = (
+            "verse_id",
+            "verse_key",
+            "surah_number",
+            "verse_number",
+            "interval_days",
+            "reps",
+            "lapses",
+            "last_grade",
+            "due_date",
+            "last_reviewed_at",
+        )

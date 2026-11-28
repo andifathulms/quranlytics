@@ -1,6 +1,6 @@
 from django.contrib import admin
 
-from .models import Bookmark, Note, ReadingHistory
+from .models import Bookmark, HifzCard, Note, ReadingHistory
 
 
 @admin.register(Bookmark)
@@ -19,4 +19,11 @@ class NoteAdmin(admin.ModelAdmin):
 @admin.register(ReadingHistory)
 class ReadingHistoryAdmin(admin.ModelAdmin):
     list_display = ("user", "verse", "read_at")
+    raw_id_fields = ("user", "verse")
+
+
+@admin.register(HifzCard)
+class HifzCardAdmin(admin.ModelAdmin):
+    list_display = ("user", "verse", "last_grade", "interval_days", "due_date")
+    list_filter = ("last_grade",)
     raw_id_fields = ("user", "verse")

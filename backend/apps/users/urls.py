@@ -1,4 +1,4 @@
-"""Auth + bookmark/note routes (mounted under /api/v1/)."""
+"""Auth, bookmark/note, progress and ḥifẓ routes (mounted under /api/v1/)."""
 from django.urls import path
 from rest_framework_simplejwt.views import (
     TokenObtainPairView,
@@ -29,4 +29,13 @@ urlpatterns = [
     path("notes/<int:pk>/", views.NoteDetailView.as_view(), name="note-detail"),
     # Reading progress
     path("progress/", views.ReadingProgressView.as_view(), name="progress"),
+    # Ḥifẓ (memorization) spaced-repetition review
+    path("hifz/", views.HifzListView.as_view(), name="hifz-list"),
+    path("hifz/due/", views.HifzDueView.as_view(), name="hifz-due"),
+    path("hifz/review/", views.HifzReviewView.as_view(), name="hifz-review"),
+    path(
+        "hifz/<int:verse_id>/",
+        views.HifzCardDeleteView.as_view(),
+        name="hifz-delete",
+    ),
 ]
