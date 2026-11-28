@@ -506,3 +506,28 @@ export interface RootTree {
     sample_verses: string[];
   }[];
 }
+
+// Ḥifẓ (memorization) spaced-repetition review.
+export type HifzGrade = "again" | "hard" | "good" | "easy";
+
+export interface HifzCard {
+  verse_id: number;
+  verse_key: string;
+  surah_number: number;
+  verse_number: number;
+  interval_days: number;
+  reps: number;
+  lapses: number;
+  last_grade: HifzGrade | "";
+  due_date: string; // ISO date
+  last_reviewed_at: string | null;
+}
+
+export interface HifzDueCard extends HifzCard {
+  verse: Verse;
+}
+
+export interface HifzMeta {
+  total: number;
+  due_count: number;
+}

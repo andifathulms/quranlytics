@@ -15,12 +15,15 @@ import { api } from "@/lib/api/client";
 import type { SurahTajwid, TajwidSegment, Verse, Word } from "@/lib/api/types";
 import { useAuth } from "@/lib/auth/AuthContext";
 import { useFullscreen } from "@/lib/hooks/useFullscreen";
+import type { HideLevel } from "@/lib/hifz";
+import { useHifz } from "@/lib/hooks/useHifz";
 import { usePersistentToggle } from "@/lib/hooks/usePersistentToggle";
 import { useReaderSettings } from "@/lib/reader/ReaderSettings";
 import { useTheme } from "@/lib/theme/ThemeContext";
 import { useToast } from "@/lib/toast/ToastContext";
 
-import { ReaderAudioProvider, useReaderAudio } from "./ReaderAudio";
+import { MemorizeControls } from "./Memorize";
+import { ReaderAudioProvider } from "./ReaderAudio";
 import { ReaderBar, type ReaderMode } from "./ReaderBar";
 import { READING_MODE_KEY, ReadingFlow } from "./ReadingFlow";
 import { VerseRow } from "./VerseRow";
@@ -53,7 +56,8 @@ export function ReaderVerses({
   const [data, setData] = useState<SurahTajwid | null>(null);
   const [loading, setLoading] = useState(false);
   const [memorize, setMemorize] = useState(false);
-  const [hideText, setHideText] = useState(false);
+  const [hideLevel, setHideLevel] = useState<HideLevel>(1);
+  const [showMeaning, setShowMeaning] = useState(false);
   const [reading, , setReading] = usePersistentToggle(READING_MODE_KEY);
   const fs = useFullscreen();
   const { tajwid: on, wordByWord, studyTranslations } = useReaderSettings();
@@ -183,6 +187,13 @@ export function ReaderVerses({
 
   const active = wantTajwid && Boolean(data);
 
+  // Ḥifẓ review cards for this reader (loaded once Memorize is first used).
+  const [memorizeUsed, setMemorizeUsed] = useState(false);
+  useEffect(() => {
+    if (mode === "memorize") setMemorizeUsed(true);
+  }, [mode]);
+  const hifz = useHifz(memorizeUsed);
+
   // Translator credit, shown once above the verse list instead of on every verse.
   const attribution = (verses[0]?.translations ?? [])
     .filter(
@@ -205,7 +216,9 @@ export function ReaderVerses({
   );
 
   return (
-    <ReaderAudioProvider verses={verses}>
+    // Audio follows what's on screen, so a looked-up range (e.g. 1-5) plays —
+    // and with Loop on, repeats — just those ayahs.
+    <ReaderAudioProvider verses={visible}>
       <div ref={fs.ref} className="reader-immersive">
       <ReaderBar
         title={barTitle}
@@ -224,7 +237,14 @@ export function ReaderVerses({
       </ReaderBar>
 
       {mode === "memorize" && (
-        <HifzControls hideText={hideText} setHideText={setHideText} />
+        <MemorizeControls
+          level={hideLevel}
+          setLevel={setHideLevel}
+          showMeaning={showMeaning}
+          setShowMeaning={setShowMeaning}
+          dueCount={hifz.meta?.due_count}
+          rangeHint={Boolean(range)}
+        />
       )}
 
       {wantTajwid && loading && (
@@ -307,7 +327,17 @@ export function ReaderVerses({
                   translations={studyTranslations}
                   tajwid={active ? segmentsByKey[v.verse_key] : undefined}
                   ruleColors={active ? ruleColors : undefined}
-                  hidden={mode === "memorize" && hideText}
+                  memo={
+                    mode === "memorize"
+                      ? {
+                          level: hideLevel,
+                          showMeaning,
+                          card: hifz.cards.get(v.id),
+                          signedIn: hifz.signedIn,
+                          onGrade: (g) => hifz.grade(v.id, g),
+                        }
+                      : undefined
+                  }
                   highlightWord={
                     highlight?.key === `${v.surah_number}-${v.number}`
                       ? highlight.word
@@ -427,73 +457,5 @@ function VerseRangeFilter({
         </button>
       )}
     </form>
-  );
-}
-
-const REPEAT_OPTIONS: { label: string; value: number }[] = [
-  { label: "×1", value: 1 },
-  { label: "×3", value: 3 },
-  { label: "×5", value: 5 },
-  { label: "loop", value: Infinity },
-];
-
-// Ḥifẓ controls: how many times each verse repeats before advancing, whether to
-// loop the surah, and whether to hide the text for self-testing.
-function HifzControls({
-  hideText,
-  setHideText,
-}: {
-  hideText: boolean;
-  setHideText: (v: boolean) => void;
-}) {
-  const { repeat, setRepeat, loopSurah, setLoopSurah } = useReaderAudio();
-
-  // Leaving memorize mode restores normal playback (these live in the
-  // session-persistent audio context, so reset them on unmount).
-  useEffect(() => {
-    return () => {
-      setRepeat(1);
-      setLoopSurah(false);
-      setHideText(false);
-    };
-  }, [setRepeat, setLoopSurah, setHideText]);
-
-  return (
-    <div className="mb-4 flex flex-wrap items-center gap-x-4 gap-y-2 rounded-lg border border-waraq/40 bg-waraq/5 px-3 py-2 text-sm">
-      <span className="text-xs font-semibold uppercase tracking-wide text-muted">
-        Repeat each verse
-      </span>
-      <div className="flex gap-1">
-        {REPEAT_OPTIONS.map((o) => (
-          <button
-            key={o.label}
-            onClick={() => setRepeat(o.value)}
-            className={`rounded px-2 py-1 text-xs transition-colors ${
-              repeat === o.value
-                ? "bg-waraq/30 text-gold-ink"
-                : "text-muted hover:bg-waraq/15"
-            }`}
-          >
-            {o.label}
-          </button>
-        ))}
-      </div>
-      <label className="flex items-center gap-1.5 text-xs text-muted">
-        <input
-          type="checkbox"
-          checked={loopSurah}
-          onChange={(e) => setLoopSurah(e.target.checked)}
-        />
-        Loop surah
-      </label>
-      <label className="flex items-center gap-1.5 text-xs text-muted">
-        <input
-          type="checkbox"
-          checked={hideText}
-          onChange={(e) => setHideText(e.target.checked)}
-        />
-        Hide text (tap a verse to reveal)
-      </label>
-    </div>
   );
 }

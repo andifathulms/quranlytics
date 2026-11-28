@@ -6,6 +6,10 @@ import type {
   Bookmark,
   Discovery,
   Envelope,
+  HifzCard,
+  HifzDueCard,
+  HifzGrade,
+  HifzMeta,
   Note,
   Profile,
   ReadingProgress,
@@ -28,6 +32,16 @@ async function authRequest<T>(
   token: string | null,
   init?: RequestInit,
 ): Promise<T> {
+  return (await authEnvelope<T>(path, token, init)).data;
+}
+
+// Like authRequest, but returns the whole envelope (for endpoints whose meta
+// carries useful counts, e.g. the ḥifẓ review queue).
+async function authEnvelope<T>(
+  path: string,
+  token: string | null,
+  init?: RequestInit,
+): Promise<Envelope<T>> {
   const res = await fetch(`${API_BASE}${path}`, {
     ...init,
     cache: "no-store",
@@ -43,7 +57,7 @@ async function authRequest<T>(
   if (!res.ok) {
     throw new ApiError(body?.errors?.[0]?.message || `Request failed (${res.status})`, res.status);
   }
-  return body.data;
+  return body;
 }
 
 export const auth = {
@@ -137,4 +151,21 @@ export const auth = {
     ),
   profile: (token: string | null, username: string) =>
     authRequest<Profile>(`/profiles/${username}/`, token),
+
+  // ── Ḥifẓ (memorization) review ──
+  hifzList: (token: string, dueOnly = false) =>
+    authEnvelope<HifzCard[]>(`/hifz/${dueOnly ? "?due=1" : ""}`, token) as Promise<
+      Envelope<HifzCard[]> & { meta: HifzMeta }
+    >,
+  hifzDue: (token: string, limit = 20) =>
+    authEnvelope<HifzDueCard[]>(`/hifz/due/?limit=${limit}`, token) as Promise<
+      Envelope<HifzDueCard[]> & { meta: HifzMeta }
+    >,
+  hifzReview: (token: string, verseId: number, grade: HifzGrade) =>
+    authEnvelope<HifzCard>("/hifz/review/", token, {
+      method: "POST",
+      body: JSON.stringify({ verse_id: verseId, grade }),
+    }) as Promise<Envelope<HifzCard> & { meta: HifzMeta }>,
+  hifzRemove: (token: string, verseId: number) =>
+    authRequest<unknown>(`/hifz/${verseId}/`, token, { method: "DELETE" }),
 };

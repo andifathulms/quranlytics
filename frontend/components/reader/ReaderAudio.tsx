@@ -29,6 +29,8 @@ interface ReaderAudioApi {
   setRepeat: (n: number) => void;
   loopSurah: boolean; // restart from the first verse after the last
   setLoopSurah: (on: boolean) => void;
+  pauseAfter: number; // seconds of silence after each recitation (0 = none)
+  setPauseAfter: (s: number) => void;
 }
 
 const Ctx = createContext<ReaderAudioApi | null>(null);
@@ -58,6 +60,19 @@ export function ReaderAudioProvider({
   const [playing, setPlaying] = useState(false);
   const [repeat, setRepeat] = useState(1);
   const [loopSurah, setLoopSurah] = useState(false);
+  const [pauseAfter, setPauseAfter] = useState(0);
+  const pauseRef = useRef(pauseAfter);
+  pauseRef.current = pauseAfter;
+  // Pending "recite it back" gap before the next play; cancelled by any
+  // manual play/pause so a stale timer never restarts audio.
+  const gapRef = useRef<number | null>(null);
+  const clearGap = useCallback(() => {
+    if (gapRef.current != null) {
+      window.clearTimeout(gapRef.current);
+      gapRef.current = null;
+    }
+  }, []);
+  useEffect(() => clearGap, [clearGap]);
   const playsRef = useRef(0); // plays of the current verse so far
   // Keep the latest repeat/loop visible to the (stable) onEnded handler.
   const repeatRef = useRef(repeat);
@@ -90,19 +105,21 @@ export function ReaderAudioProvider({
       const v = byId.get(id);
       const el = audioRef.current;
       if (!v || !el) return;
+      clearGap();
       el.src = verseAudioUrl(v.surah_number, v.number, folder);
       el.playbackRate = rateRef.current;
       playsRef.current = 1;
       setCurrentId(id);
       void el.play();
     },
-    [byId, folder],
+    [byId, folder, clearGap],
   );
 
   const toggle = useCallback(
     (id: number) => {
       const el = audioRef.current;
       if (!el) return;
+      clearGap();
       if (currentId === id) {
         if (playing) el.pause();
         else void el.play();
@@ -110,14 +127,17 @@ export function ReaderAudioProvider({
       }
       start(id);
     },
-    [currentId, playing, start],
+    [currentId, playing, start, clearGap],
   );
 
   const playSurah = useCallback(() => {
     if (order.length) start(order[0]);
   }, [order, start]);
 
-  const pause = useCallback(() => audioRef.current?.pause(), []);
+  const pause = useCallback(() => {
+    clearGap();
+    audioRef.current?.pause();
+  }, [clearGap]);
 
   const setReciterId = useCallback(
     (id: string) => {
@@ -137,22 +157,40 @@ export function ReaderAudioProvider({
     [byId, currentId],
   );
 
+  // Run `fn` now, or after the ḥifẓ "recite it back" pause when one is set.
+  function afterGap(fn: () => void) {
+    const secs = pauseRef.current;
+    if (secs > 0) {
+      clearGap();
+      gapRef.current = window.setTimeout(() => {
+        gapRef.current = null;
+        fn();
+      }, secs * 1000);
+    } else {
+      fn();
+    }
+  }
+
   function onEnded() {
     // Ḥifẓ: replay the same verse until it's been heard `repeat` times.
     if (playsRef.current < repeatRef.current) {
       playsRef.current += 1;
-      const el = audioRef.current;
-      if (el) {
-        el.currentTime = 0;
-        void el.play();
-      }
+      afterGap(() => {
+        const el = audioRef.current;
+        if (el) {
+          el.currentTime = 0;
+          void el.play();
+        }
+      });
       return;
     }
     const idx = currentId != null ? order.indexOf(currentId) : -1;
     let next = idx >= 0 ? order[idx + 1] : undefined;
     if (next == null && loopRef.current && order.length) next = order[0];
-    if (next != null) start(next);
-    else setPlaying(false);
+    if (next != null) {
+      const n = next;
+      afterGap(() => start(n));
+    } else setPlaying(false);
   }
 
   const api: ReaderAudioApi = {
@@ -167,6 +205,8 @@ export function ReaderAudioProvider({
     setRepeat,
     loopSurah,
     setLoopSurah,
+    pauseAfter,
+    setPauseAfter,
   };
 
   return (

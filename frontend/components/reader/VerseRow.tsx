@@ -5,11 +5,13 @@ import { useEffect, useRef, useState } from "react";
 import { ArabicText } from "@/components/ui/ArabicText";
 import { Popover } from "@/components/ui/Popover";
 import { api } from "@/lib/api/client";
-import type { TajwidSegment, Verse, Word } from "@/lib/api/types";
+import type { HifzCard, HifzGrade, TajwidSegment, Verse, Word } from "@/lib/api/types";
 import { useAuth } from "@/lib/auth/AuthContext";
+import type { HideLevel } from "@/lib/hifz";
 import type { TranslationMode } from "@/lib/reader/ReaderSettings";
 
 import { AyahMarker } from "./AyahMarker";
+import { GradeBar, MaskedWords } from "./Memorize";
 import { useReaderAudio } from "./ReaderAudio";
 import { VerseToolbar } from "./VerseToolbar";
 import { WordTooltip } from "./WordTooltip";
@@ -19,6 +21,14 @@ import { WordTooltip } from "./WordTooltip";
 // spans instead of per-word buttons (the two modes are mutually exclusive).
 // Strip Arabic diacritics/tatweel so a deep-linked word matches the vowelled
 // surface form in the verse.
+export interface MemorizeProps {
+  level: HideLevel;
+  showMeaning: boolean;
+  card?: HifzCard;
+  signedIn: boolean;
+  onGrade: (g: HifzGrade) => Promise<unknown>;
+}
+
 const stripAr = (s: string) =>
   s.replace(/[ؐ-ًؚ-ٰٟۖ-ۭـ]/g, "");
 
@@ -31,7 +41,10 @@ export function VerseRow({
   words: wordsProp,
   showGloss = false,
   translations = "both",
+  memo,
 }: {
+  /** Memorize mode: staged word hiding + recall grading instead of the toolbar. */
+  memo?: MemorizeProps;
   verse: Verse;
   /** Words preloaded for the whole surah (overrides lazy per-verse loading). */
   words?: Word[];
@@ -55,12 +68,19 @@ export function VerseRow({
   const { currentId, playing } = useReaderAudio();
   const isPlaying = currentId === verse.id && playing;
 
-  // Ḥifẓ self-test: hide the Arabic until the reader taps to check recall.
+  // Ḥifẓ: words revealed so far (by index), reset whenever the stage changes.
+  const memoLevel = memo?.level;
+  const [shownWords, setShownWords] = useState<Set<number>>(new Set());
+  useEffect(() => setShownWords(new Set()), [memoLevel]);
+  const masking = Boolean(memo && words && words.length > 0);
+
+  // Whole-verse fallback self-test (words not loaded yet): blur until tapped.
   const [revealed, setRevealed] = useState(false);
+  const blurWhole = hidden || (Boolean(memo) && (memoLevel ?? 0) > 0 && !masking);
   useEffect(() => {
     setRevealed(false); // re-hide whenever hide-mode is (re)enabled
-  }, [hidden]);
-  const concealed = hidden && !revealed;
+  }, [blurWhole, memoLevel]);
+  const concealed = blurWhole && !revealed;
 
   // Follow-along: scroll the verse into view when it starts playing.
   useEffect(() => {
@@ -101,12 +121,13 @@ export function VerseRow({
 
   const activeWord = words?.find((w) => w.id === activeId) ?? null;
 
+  const showTranslations = !memo || memo.showMeaning;
   const en =
-    translations === "en" || translations === "both"
+    showTranslations && (translations === "en" || translations === "both")
       ? verse.translations.find((t) => t.language === "en")
       : undefined;
   const id =
-    translations === "id" || translations === "both"
+    showTranslations && (translations === "id" || translations === "both")
       ? verse.translations.find((t) => t.language === "id")
       : undefined;
 
@@ -131,6 +152,22 @@ export function VerseRow({
       className={`group scroll-mt-24 rounded-lg border-b border-border px-3 py-6 transition-colors ${
         isPlaying ? "bg-waraq/10 shadow-[inset_3px_0_0_var(--color-gold)]" : ""
       }`}
+      onKeyDown={
+        memo
+          ? (e) => {
+              // 1–4 grade the ayah whose controls have focus.
+              const t = e.target as HTMLElement;
+              if (t.tagName === "INPUT" || t.tagName === "TEXTAREA") return;
+              const btn = articleRef.current?.querySelector<HTMLButtonElement>(
+                `[data-grade-key="${e.key}"]`,
+              );
+              if (btn) {
+                e.preventDefault();
+                btn.click();
+              }
+            }
+          : undefined
+      }
     >
 
       {/* Arabic — RTL. Colour-coded (tajwīd) spans, or clickable words.
@@ -142,9 +179,18 @@ export function VerseRow({
           className="absolute inset-0 z-10 flex items-center justify-center rounded text-sm text-accent"
           aria-label="Reveal verse"
         >
-          👁 Tap to reveal
+          Tap to reveal
         </button>
       )}
+      {masking && memo && words ? (
+        <MaskedWords
+          words={words}
+          verseNumber={verse.number}
+          level={memo.level}
+          revealed={shownWords}
+          onReveal={(i) => setShownWords((prev) => new Set(prev).add(i))}
+        />
+      ) : (
       <div
         dir="rtl"
         className={`quran-verse flex flex-wrap items-center justify-start gap-x-[0.28em] text-right transition ${
@@ -202,6 +248,7 @@ export function VerseRow({
         )}
         <AyahMarker n={verse.number} />
       </div>
+      )}
       </div>
 
       <Popover
@@ -240,7 +287,22 @@ export function VerseRow({
         )}
       </div>
 
-      <VerseToolbar verse={verse} />
+      {memo ? (
+        <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
+          <GradeBar card={memo.card} signedIn={memo.signedIn} onGrade={memo.onGrade} />
+          {masking && memo.level > 0 && (
+            <button
+              type="button"
+              onClick={() => setShownWords(new Set(words!.map((_, i) => i)))}
+              className="text-xs font-medium text-muted hover:text-fg"
+            >
+              Reveal all
+            </button>
+          )}
+        </div>
+      ) : (
+        <VerseToolbar verse={verse} />
+      )}
     </article>
   );
 }
