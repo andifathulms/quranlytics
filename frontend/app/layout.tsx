@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 
 import { BottomTabs } from "@/components/ui/BottomTabs";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
@@ -9,10 +9,19 @@ import { amiri, amiriQuran, inter, jetbrainsMono, literata } from "./fonts";
 import { Providers } from "./providers";
 import "./globals.css";
 
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#F5F0E8" },
+    { media: "(prefers-color-scheme: dark)", color: "#0D1B2A" },
+  ],
+};
+
 export const metadata: Metadata = {
-  title: "Quranlytics — Read. Understand patterns. Discover miracles.",
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"),
+  applicationName: "Quranlytics",
+  title: "Quranlytics — Read. Understand. Memorize.",
   description:
-    "A Quran reader with a built-in analytical layer: word frequencies, root morphology, co-occurrence, and numerical pattern verification.",
+    "Read the Quran in Arabic with English and Indonesian translations, word-by-word meaning and recitation; memorize with spaced review; and study its words, roots and structure.",
 };
 
 export default function RootLayout({
@@ -33,8 +42,7 @@ export default function RootLayout({
             {children}
           </main>
           <footer className="border-t border-border px-4 pb-24 pt-6 text-center text-xs text-muted md:pb-6">
-            Quranic text rendered exactly as sourced · Read the Quran. Understand
-            its patterns. Discover its miracles.
+            Quranic text rendered exactly as sourced · Read. Understand. Memorize.
           </footer>
           <BottomTabs />
         </Providers>

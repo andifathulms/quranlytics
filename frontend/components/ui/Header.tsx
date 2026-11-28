@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
+import { Logo } from "@/components/brand/Logo";
 import { cn } from "@/lib/cn";
 import { NAV_GROUPS } from "@/lib/nav";
 import type { NavGroup, NavItem } from "@/lib/nav";
@@ -126,9 +127,10 @@ export function Header() {
       <div className="relative mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3">
         <Link
           href="/"
-          className="font-display text-xl font-semibold text-gold-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
+          aria-label="Quranlytics home"
+          className="rounded text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
         >
-          Quranlytics
+          <Logo className="h-7 w-auto sm:h-8" title="Quranlytics" />
         </Link>
 
         <DesktopNav pathname={pathname} />
