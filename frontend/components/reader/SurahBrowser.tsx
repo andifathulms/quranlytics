@@ -4,7 +4,6 @@ import Link from "next/link";
 import { useMemo, useState } from "react";
 
 import { ArabicText } from "@/components/ui/ArabicText";
-import { Badge, Card } from "@/components/ui/Card";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { Input } from "@/components/ui/Input";
 import type { Surah } from "@/lib/api/types";
@@ -35,37 +34,18 @@ export function SurahBrowser({ surahs }: { surahs: Surah[] }) {
   }, [surahs, query, order]);
 
   return (
-    <section className="space-y-4">
-      {progress?.last_verse_key && (
-        <Link
-          href={`/${progress.last_surah}#${progress.last_surah}-${progress.last_verse}`}
-        >
-          <Card
-            variant="interactive"
-            className="flex items-center justify-between bg-khatulistiwa/5"
-          >
-            <div>
-              <div className="text-xs uppercase tracking-wide text-muted">
-                Continue reading
-              </div>
-              <div className="font-medium text-accent">
-                Surah {progress.last_surah} · ayah {progress.last_verse}
-              </div>
-            </div>
-            <span className="text-2xl text-accent">▶</span>
-          </Card>
-        </Link>
-      )}
-
+    <section className="space-y-4" aria-labelledby="surah-index">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h2 className="font-display text-2xl">Surahs</h2>
-        <div className="flex flex-wrap items-center gap-3">
+        <h2 id="surah-index" className="font-display text-2xl font-semibold">
+          Surahs
+        </h2>
+        <div className="flex w-full flex-wrap items-center gap-3 sm:w-auto">
           <OrderToggle value={order} onChange={setOrder} />
           <Input
             type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Jump to a surah…"
+            placeholder="Search by name or number"
             aria-label="Filter surahs"
             className="w-full sm:w-64"
           />
@@ -79,7 +59,7 @@ export function SurahBrowser({ surahs }: { surahs: Surah[] }) {
           description={`Nothing matches “${query}”. Try a number (1–114) or a name.`}
         />
       ) : (
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="grid grid-cols-1 border-t border-border md:grid-cols-2 md:gap-x-8">
           {filtered.map((s) => {
             const furthest = furthestOf(s.number);
             const completed = furthest >= s.verse_count;
@@ -87,61 +67,48 @@ export function SurahBrowser({ surahs }: { surahs: Surah[] }) {
               ? Math.min(100, Math.round((furthest / s.verse_count) * 100))
               : 0;
             return (
-              <Link key={s.number} href={`/${s.number}`}>
-                <Card variant="interactive">
-                  <div className="flex items-center justify-between">
-                    <div>
-                      <div className="flex items-center gap-2">
-                        <span className="font-mono text-gold-ink">{s.number}</span>
-                        <span className="font-medium">
-                          {s.name_transliteration}
+              <li key={s.number} className="border-b border-border">
+                <Link
+                  href={`/${s.number}`}
+                  className="grid grid-cols-[2.25rem_minmax(0,1fr)_auto] items-center gap-3 rounded-md px-1 py-2.5 transition-colors hover:bg-surface-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                >
+                  <span className="text-center text-sm font-medium tabular-nums text-gold-ink">
+                    {s.number}
+                  </span>
+                  <span className="min-w-0">
+                    <span className="flex items-center gap-1.5">
+                      <span className="truncate font-medium">{s.name_transliteration}</span>
+                      {completed && (
+                        <span className="text-xs text-positive-ink" title="Completed">
+                          ✓<span className="sr-only"> completed</span>
                         </span>
-                        {completed && (
-                          <span
-                            className="text-positive-ink"
-                            title="Completed"
-                          >
-                            ✓
-                          </span>
-                        )}
-                      </div>
-                      <div className="text-sm text-muted">
-                        {s.name_en} · {s.verse_count} verses
-                        {order === "revelation" && (
-                          <>
-                            {" · "}
-                            <span
-                              className="text-gold-ink"
-                              title="Order of revelation"
-                            >
-                              #{s.revelation_order} revealed
-                            </span>
-                          </>
-                        )}
-                      </div>
-                      <Badge
-                        tone={s.revelation_type === "Meccan" ? "gold" : "blue"}
-                      >
-                        {s.revelation_type}
-                      </Badge>
-                    </div>
-                    <ArabicText variant="ui" className="text-2xl text-accent">
-                      {s.name_arabic}
-                    </ArabicText>
-                  </div>
+                      )}
+                    </span>
+                    <span className="block truncate text-xs text-muted">
+                      {s.name_en} · {s.verse_count} ayahs · {s.revelation_type}
+                      {order === "revelation" && (
+                        <span className="text-gold-ink" title="Order of revelation">
+                          {" "}· #{s.revelation_order} revealed
+                        </span>
+                      )}
+                    </span>
+                  </span>
+                  <ArabicText variant="ui" className="text-xl leading-none text-fg">
+                    {s.name_arabic}
+                  </ArabicText>
                   {furthest > 0 && !completed && (
-                    <div className="mt-3 h-1 w-full overflow-hidden rounded-full bg-surface-2">
-                      <div
-                        className="h-full rounded-full bg-waraq"
-                        style={{ width: `${pct}%` }}
-                      />
-                    </div>
+                    <span
+                      aria-hidden="true"
+                      className="col-start-2 col-end-4 -mt-1 h-0.5 overflow-hidden rounded-full bg-surface-2"
+                    >
+                      <span className="block h-full rounded-full bg-gold" style={{ width: `${pct}%` }} />
+                    </span>
                   )}
-                </Card>
-              </Link>
+                </Link>
+              </li>
             );
           })}
-        </div>
+        </ul>
       )}
     </section>
   );
