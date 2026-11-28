@@ -268,7 +268,7 @@ export function ReaderVerses({
                 >
                   {r.label_en}
                 </span>
-                <ArabicText className="text-sm text-muted">
+                <ArabicText variant="ui" className="text-sm text-muted">
                   {r.label_ar}
                 </ArabicText>
               </span>

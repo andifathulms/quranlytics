@@ -125,7 +125,7 @@ export function SurahBrowser({ surahs }: { surahs: Surah[] }) {
                         {s.revelation_type}
                       </Badge>
                     </div>
-                    <ArabicText className="text-2xl text-accent">
+                    <ArabicText variant="ui" className="text-2xl text-accent">
                       {s.name_arabic}
                     </ArabicText>
                   </div>

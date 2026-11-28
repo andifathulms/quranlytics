@@ -89,7 +89,7 @@ function SurahCard({ s }: { s: SurahBrief }) {
             {s.revelation_type}
           </Badge>
         </div>
-        <ArabicText className="text-2xl text-accent">{s.name_arabic}</ArabicText>
+        <ArabicText variant="ui" className="text-2xl text-accent">{s.name_arabic}</ArabicText>
       </div>
       <dl className="mt-3 grid grid-cols-3 gap-2 text-center font-mono text-sm">
         <div>

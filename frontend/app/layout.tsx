@@ -4,7 +4,7 @@ import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { Header } from "@/components/ui/Header";
 import { SkipLink } from "@/components/ui/SkipLink";
 
-import { amiriQuran, inter, jetbrainsMono, playfair } from "./fonts";
+import { amiri, amiriQuran, inter, jetbrainsMono, literata } from "./fonts";
 import { Providers } from "./providers";
 import "./globals.css";
 
@@ -22,7 +22,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${inter.variable} ${amiriQuran.variable} ${playfair.variable} ${jetbrainsMono.variable} font-sans min-h-screen bg-bg text-fg transition-colors`}
+        className={`${inter.variable} ${amiriQuran.variable} ${amiri.variable} ${literata.variable} ${jetbrainsMono.variable} font-sans min-h-screen bg-bg text-fg transition-colors`}
       >
         <Providers>
           <SkipLink />

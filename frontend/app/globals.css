@@ -65,6 +65,14 @@
 body {
   background: var(--color-bg);
   color: var(--color-fg);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
 }
 
 /* Skip-to-content link: hidden until keyboard-focused. */
@@ -89,11 +97,25 @@ body {
   line-height: 2.4;
 }
 
-/* Reader verse text. Base size matches Tailwind's text-3xl (1.875rem) and is
+/* Reader verse text. Base size is 2.125rem (34px) and is
  * scaled by the reader's font-size control via --quran-scale (default 1).
  * Line-height is left to the leading-* utilities so it scales proportionally. */
 .quran-verse {
-  font-size: calc(1.875rem * var(--quran-scale, 1));
+  font-size: calc(2.125rem * var(--quran-scale, 1));
+}
+/* Never let verse text drop below a readable size on small screens. */
+@media (max-width: 640px) {
+  .quran-verse {
+    font-size: max(1.75rem, calc(1.875rem * var(--quran-scale, 1)));
+  }
+}
+
+/* Translation prose: a reading serif at a comfortable measure. */
+.translation {
+  font-family: var(--font-literata), Georgia, serif;
+  font-size: 1.0625rem;
+  line-height: 1.7;
+  max-width: 42rem;
 }
 
 @layer utilities {

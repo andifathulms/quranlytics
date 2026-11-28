@@ -37,7 +37,9 @@ const config: Config = {
       },
       fontFamily: {
         quran: ["var(--font-amiri-quran)", "Scheherazade New", "serif"],
-        display: ["var(--font-playfair)", "Georgia", "serif"],
+        arabic: ["var(--font-amiri)", "Scheherazade New", "serif"], // Arabic UI labels
+        display: ["var(--font-literata)", "Georgia", "serif"],
+        reading: ["var(--font-literata)", "Georgia", "serif"], // translations
         sans: ["var(--font-inter)", "system-ui", "sans-serif"],
         mono: ["var(--font-jetbrains-mono)", "monospace"],
       },

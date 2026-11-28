@@ -51,7 +51,7 @@ export default async function SurahPage({
       </nav>
 
       <header className="mb-6 rounded-xl bg-lapis px-6 py-8 text-center text-parchment">
-        <ArabicText className="text-4xl text-waraq text-shadow-gold">
+        <ArabicText variant="ui" className="text-4xl text-waraq text-shadow-gold">
           {surah.name_arabic}
         </ArabicText>
         <h1 className="mt-2 font-display text-2xl">
