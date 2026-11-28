@@ -8,6 +8,7 @@ import { Badge, Card } from "@/components/ui/Card";
 import { Input } from "@/components/ui/Input";
 import { useAuth } from "@/lib/auth/AuthContext";
 import type { Note } from "@/lib/api/types";
+import { Icon } from "@/components/ui/Icon";
 
 export default function SavedPage() {
   const { user, ready, bookmarks, notes, toggleBookmark, removeNote, saveNote } =
@@ -84,7 +85,7 @@ export default function SavedPage() {
                   className="text-muted hover:text-danger"
                   title="Remove"
                 >
-                  ×
+                  <Icon name="close" className="h-3.5 w-3.5" />
                 </button>
               </span>
             ))}

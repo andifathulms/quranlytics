@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
 
 import { OPEN_SEARCH_EVENT } from "./BottomTabs";
+import { Icon } from "./Icon";
 
 const ARABIC = /[؀-ۿ]/;
 
@@ -87,7 +88,7 @@ export function GlobalSearch() {
         aria-label="Search (press /)"
         className="flex items-center gap-2 rounded-md border border-border bg-surface px-2.5 py-1 text-sm text-muted hover:border-accent/60 hover:text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
       >
-        <span aria-hidden="true">⌕</span>
+        <Icon name="search" className="h-4 w-4" />
         <span className="hidden sm:inline">Search</span>
         <kbd className="hidden rounded bg-surface-2 px-1 text-xs sm:inline">
           /

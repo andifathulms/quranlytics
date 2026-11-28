@@ -12,6 +12,7 @@ import { AuthMenu } from "./AuthMenu";
 import { GlobalSearch } from "./GlobalSearch";
 import { MobileNav } from "./MobileNav";
 import { ThemeToggle } from "./ThemeToggle";
+import { Icon } from "./Icon";
 
 function isGroupActive(group: NavGroup, pathname: string): boolean {
   if (group.href !== "/" && pathname.startsWith(group.href)) return true;
@@ -85,9 +86,7 @@ function DesktopNav({ pathname }: { pathname: string }) {
               aria-haspopup="true"
             >
               {group.label}
-              <span aria-hidden="true" className="ml-1 text-[0.6rem]">
-                ▾
-              </span>
+              <Icon name="chevron-down" className="ml-0.5 inline h-3.5 w-3.5 align-[-2px]" />
             </button>
             <div
               className={cn(

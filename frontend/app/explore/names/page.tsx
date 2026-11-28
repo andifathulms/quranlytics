@@ -3,6 +3,7 @@ import { EmptyState } from "@/components/ui/EmptyState";
 import { ToolIntro } from "@/components/ui/ToolIntro";
 import { api } from "@/lib/api/client";
 import type { DivineNames } from "@/lib/api/types";
+import { Icon } from "@/components/ui/Icon";
 
 export const metadata = { title: "Asmā' al-Ḥusnā · Quranlytics" };
 export const revalidate = 3600;
@@ -30,7 +31,7 @@ export default async function DivineNamesPage({
       />
       {!data || data.names.length === 0 ? (
         <EmptyState
-          icon="📿"
+          icon={<Icon name="read" className="h-8 w-8" />}
           title="No data available"
           description="Run the verse + word ingestion commands on the backend, then reload."
         />

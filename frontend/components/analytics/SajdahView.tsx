@@ -10,6 +10,7 @@ import { api, ApiError } from "@/lib/api/client";
 import type { SajdahVerses } from "@/lib/api/types";
 
 import { VerseList } from "./VerseList";
+import { Ornament } from "@/components/brand/Ornament";
 
 // The verses of prostration (sujud at-tilawa), read from the ingested
 // sajdah markers. We surface the data and its count rather than asserting a
@@ -52,7 +53,7 @@ export function SajdahView() {
   if (!data || data.count === 0) {
     return (
       <EmptyState
-        icon="🕌"
+        icon={<Ornament name="marker-sajdah" className="h-8 w-8" />}
         title="No sajdah verses loaded"
         description="Re-run the verse ingestion on the backend to load prostration markers, then reload."
       />

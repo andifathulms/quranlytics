@@ -7,6 +7,7 @@ import { ArabicText } from "@/components/ui/ArabicText";
 import type { Surah } from "@/lib/api/types";
 import { useAuth } from "@/lib/auth/AuthContext";
 import { useHifz } from "@/lib/hooks/useHifz";
+import { Icon } from "@/components/ui/Icon";
 
 // Surahs many people return to. A curated list of reading habits, not an
 // analytics claim. Al-Kahf is surfaced first on Fridays.
@@ -169,7 +170,10 @@ export function HomeStart({ surahs }: { surahs: Surah[] }) {
               </span>
             )}
           </Link>
-          <Stat label={`reading streak · best ${progress.longest_streak}`}>
+          <Stat
+            label={`reading streak · best ${progress.longest_streak}`}
+            extra={<Icon name="streak" className="h-7 w-7 text-gold-ink" />}
+          >
             {progress.streak_count} {progress.streak_count === 1 ? "day" : "days"}
           </Stat>
         </div>

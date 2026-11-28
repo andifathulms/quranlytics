@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 
 import { useAuth } from "@/lib/auth/AuthContext";
 import { cn } from "@/lib/cn";
+import { Icon } from "@/components/ui/Icon";
 
 // Opens GlobalSearch from anywhere (it listens for this event).
 export const OPEN_SEARCH_EVENT = "quranlytics:open-search";
@@ -17,20 +18,6 @@ type Tab = {
   onClick?: () => void;
 };
 
-const icon = (d: React.ReactNode) => (
-  <svg
-    viewBox="0 0 20 20"
-    className="h-5 w-5"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="1.6"
-    strokeLinecap="round"
-    strokeLinejoin="round"
-    aria-hidden="true"
-  >
-    {d}
-  </svg>
-);
 
 const READ_PREFIXES = ["/juz", "/page"];
 const ANALYZE_PREFIXES = ["/analyze", "/explore", "/semantic", "/themes", "/discoveries"];
@@ -52,52 +39,31 @@ export function BottomTabs() {
       label: "Read",
       href: "/",
       match: (p) => p === "/" || isSurah(p) || starts(READ_PREFIXES)(p),
-      icon: icon(
-        <>
-          <path d="M3 4.5c2.5-1 4.8-1 7 .5 2.2-1.5 4.5-1.5 7-.5v11c-2.5-1-4.8-1-7 .5-2.2-1.5-4.5-1.5-7-.5z" />
-          <path d="M10 5v11" />
-        </>,
-      ),
+      icon: <Icon name="read" />,
     },
     {
       label: "Search",
       match: () => false,
       onClick: () => window.dispatchEvent(new Event(OPEN_SEARCH_EVENT)),
-      icon: icon(
-        <>
-          <circle cx="9" cy="9" r="5.5" />
-          <path d="M13 13l4 4" />
-        </>,
-      ),
+      icon: <Icon name="search" />,
     },
     {
       label: "Review",
       href: "/review",
       match: starts(REVIEW_PREFIXES),
-      icon: icon(
-        <>
-          <path d="M16.5 10a6.5 6.5 0 1 1-2-4.7" />
-          <path d="M15 2.5v3.5h-3.5" />
-          <path d="M10 7v3.2l2.2 1.4" />
-        </>,
-      ),
+      icon: <Icon name="review" />,
     },
     {
       label: "Analyze",
       href: "/analyze",
       match: starts(ANALYZE_PREFIXES),
-      icon: icon(<path d="M3.5 16V10M8 16V4.5M12.5 16v-7M17 16V7.5" />),
+      icon: <Icon name="analyze" />,
     },
     {
       label: "Me",
       href: user ? "/dashboard" : "/account",
       match: starts(ME_PREFIXES),
-      icon: icon(
-        <>
-          <circle cx="10" cy="7" r="3.25" />
-          <path d="M3.75 17c.9-3.2 3.3-4.75 6.25-4.75S15.35 13.8 16.25 17" />
-        </>,
-      ),
+      icon: <Icon name="me" />,
     },
   ];
 

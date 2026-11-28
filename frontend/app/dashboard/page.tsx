@@ -8,6 +8,7 @@ import { KhatmahCard } from "@/components/reader/KhatmahCard";
 import { StreakHeatmap } from "@/components/reader/StreakHeatmap";
 import { Badge, Card } from "@/components/ui/Card";
 import { useAuth } from "@/lib/auth/AuthContext";
+import { Icon } from "@/components/ui/Icon";
 
 export default function DashboardPage() {
   const { user, ready, bookmarks, notes, progress, setReadingGoal } = useAuth();
@@ -76,8 +77,9 @@ export default function DashboardPage() {
             <div className="text-xs uppercase tracking-wide text-muted">
               Reading streak
             </div>
-            <div className="mt-1 font-display text-2xl">
-              🔥 {progress.streak_count}{" "}
+            <div className="mt-1 flex items-center gap-2 font-display text-2xl">
+              <Icon name="streak" className="h-6 w-6 text-gold-ink" />
+              {progress.streak_count}{" "}
               <span className="text-base text-muted">
                 day{progress.streak_count === 1 ? "" : "s"}
               </span>
@@ -125,7 +127,7 @@ export default function DashboardPage() {
         </h2>
         {bookmarkList.length === 0 ? (
           <p className="text-sm text-muted">
-            No bookmarks yet — tap ☆ on any verse in the reader.
+            No bookmarks yet — tap Bookmark on any verse in the reader.
           </p>
         ) : (
           <div className="flex flex-wrap gap-2">
@@ -144,7 +146,7 @@ export default function DashboardPage() {
         </h2>
         {noteList.length === 0 ? (
           <p className="text-sm text-muted">
-            No notes yet — tap ✎ on any verse to write one.
+            No notes yet — tap Note on any verse to write one.
           </p>
         ) : (
           <div className="grid grid-cols-1 gap-3 md:grid-cols-2">

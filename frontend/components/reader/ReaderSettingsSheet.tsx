@@ -11,6 +11,8 @@ import {
   useReaderSettings,
 } from "@/lib/reader/ReaderSettings";
 
+import { Icon, type IconName } from "@/components/ui/Icon";
+
 import { useReaderAudio } from "./ReaderAudio";
 import type { ReaderMode } from "./ReaderBar";
 
@@ -40,9 +42,11 @@ function Section({ title, children }: { title: string; children: React.ReactNode
 function Switch({
   label,
   hint,
+  icon,
   checked,
   onChange,
 }: {
+  icon?: IconName;
   label: string;
   hint?: string;
   checked: boolean;
@@ -56,9 +60,12 @@ function Switch({
       onClick={() => onChange(!checked)}
       className="flex w-full items-center justify-between gap-3 rounded-md py-1 text-left text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
     >
-      <span>
+      <span className="flex items-start gap-2.5">
+        {icon && <Icon name={icon} className="mt-0.5 h-[18px] w-[18px] text-muted" />}
+        <span>
         <span className="block text-fg">{label}</span>
         {hint && <span className="block text-xs text-muted">{hint}</span>}
+        </span>
       </span>
       <span
         aria-hidden="true"
@@ -127,7 +134,7 @@ export function ReaderSettingsSheet({
             : "border-border bg-surface text-fg hover:border-accent/60"
         }`}
       >
-        Aa
+        <Icon name="display" className="h-[18px] w-[18px]" />
       </button>
 
       {open && (
@@ -184,6 +191,7 @@ export function ReaderSettingsSheet({
           {!reading && (
             <Section title="Study aids">
               <Switch
+                icon="word-by-word"
                 label="Word-by-word meaning"
                 hint="A short gloss under each word"
                 checked={s.wordByWord}
@@ -191,6 +199,7 @@ export function ReaderSettingsSheet({
               />
               {tajwidAvailable && (
                 <Switch
+                  icon="tajwid"
                   label="Tajwīd colours"
                   hint="Colour-codes rules; the text itself is unchanged"
                   checked={s.tajwid}

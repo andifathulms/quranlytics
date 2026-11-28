@@ -11,6 +11,7 @@ import { useAuth } from "@/lib/auth/AuthContext";
 import { sortSurahs, type SurahOrder } from "@/lib/surahOrder";
 
 import { OrderToggle } from "./OrderToggle";
+import { Icon } from "@/components/ui/Icon";
 
 // Surah index with a quick filter by number, transliteration, or English name.
 export function SurahBrowser({ surahs }: { surahs: Surah[] }) {
@@ -54,7 +55,7 @@ export function SurahBrowser({ surahs }: { surahs: Surah[] }) {
 
       {filtered.length === 0 ? (
         <EmptyState
-          icon="🔍"
+          icon={<Icon name="search" className="h-8 w-8" />}
           title="No surahs match"
           description={`Nothing matches “${query}”. Try a number (1–114) or a name.`}
         />
@@ -80,7 +81,8 @@ export function SurahBrowser({ surahs }: { surahs: Surah[] }) {
                       <span className="truncate font-medium">{s.name_transliteration}</span>
                       {completed && (
                         <span className="text-xs text-positive-ink" title="Completed">
-                          ✓<span className="sr-only"> completed</span>
+                          <Icon name="check" className="inline h-3.5 w-3.5" />
+                          <span className="sr-only"> completed</span>
                         </span>
                       )}
                     </span>

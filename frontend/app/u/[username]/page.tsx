@@ -44,7 +44,7 @@ export default function PublicProfilePage() {
           <Badge tone="gold">▲ {profile.total_score} total</Badge>
           {profile.reading && (
             <>
-              <Badge tone="gold">🔥 {profile.reading.streak}-day streak</Badge>
+              <Badge tone="gold">{profile.reading.streak}-day streak</Badge>
               <Badge tone="blue">
                 {profile.reading.completed_count} surahs completed
               </Badge>

@@ -4,6 +4,7 @@ import Link from "next/link";
 
 import type { DiscoveryCategory } from "@/lib/api/types";
 import { useAuth } from "@/lib/auth/AuthContext";
+import { Icon } from "@/components/ui/Icon";
 
 // Deep-links to the discovery composer with the finding prefilled. The composer
 // reads these query params (title/body/category/payload). Shown to everyone —
@@ -35,7 +36,8 @@ export function ShareDiscoveryButton({
       title={user ? "Share this as a discovery" : "Sign in to share"}
       className={`inline-flex items-center gap-1 rounded-lg border border-accent px-3 py-1.5 text-xs text-accent hover:bg-surface-2 ${className}`}
     >
-      ✦ Share as discovery
+      <Icon name="share" className="h-3.5 w-3.5" />
+      Share as discovery
     </Link>
   );
 }

@@ -88,7 +88,7 @@ export default function DiscoveryDetailPage() {
           onClick={() => window.print()}
           className="rounded-lg border border-accent px-3 py-1.5 text-accent hover:bg-surface-2"
         >
-          🖨 Print / PDF
+          Print / PDF
         </button>
         {isOwner && (
           <button

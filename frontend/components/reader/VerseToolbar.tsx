@@ -9,6 +9,7 @@ import type { ScoredVerse, Tafsir, Verse } from "@/lib/api/types";
 import { useAuth } from "@/lib/auth/AuthContext";
 
 import { useReaderAudio } from "./ReaderAudio";
+import { Icon } from "@/components/ui/Icon";
 
 type Panel = "none" | "note" | "tafsir" | "related";
 
@@ -22,7 +23,7 @@ export function VerseToolbar({ verse }: { verse: Verse }) {
   const isPlaying = audio.currentId === verse.id && audio.playing;
 
   const btn =
-    "inline-flex min-h-[32px] items-center rounded-md px-2.5 py-1 text-xs font-medium text-muted transition-colors hover:bg-surface-2 hover:text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent aria-pressed:text-gold-ink";
+    "inline-flex min-h-[32px] items-center gap-1.5 rounded-md px-2.5 py-1 text-xs font-medium text-muted transition-colors hover:bg-surface-2 hover:text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent aria-pressed:text-gold-ink";
 
   const [copied, setCopied] = useState(false);
   async function copyVerse() {
@@ -64,10 +65,12 @@ export function VerseToolbar({ verse }: { verse: Verse }) {
             aria-pressed={bookmarked}
             title={bookmarked ? "Remove bookmark" : "Bookmark"}
           >
+            <Icon name={bookmarked ? "bookmark-filled" : "bookmark"} className="h-4 w-4" />
             {bookmarked ? "Bookmarked" : "Bookmark"}
           </button>
         ) : (
           <Link href="/account" className={btn} title="Sign in to bookmark">
+            <Icon name="bookmark" className="h-4 w-4" />
             Bookmark
           </Link>
         )}
@@ -79,10 +82,12 @@ export function VerseToolbar({ verse }: { verse: Verse }) {
           title="Play recitation"
           aria-pressed={isPlaying}
         >
+          <Icon name={isPlaying ? "pause" : "listen"} className="h-4 w-4" />
           {isPlaying ? "Pause" : "Listen"}
         </button>
 
         <button onClick={copyVerse} className={btn} title="Copy verse">
+          <Icon name={copied ? "check" : "copy"} className="h-4 w-4" />
           {copied ? "Copied" : "Copy"}
         </button>
 
@@ -93,10 +98,12 @@ export function VerseToolbar({ verse }: { verse: Verse }) {
             className={btn}
             title="Note"
           >
+            <Icon name="note" className="h-4 w-4" />
             {note ? "Edit note" : "Note"}
           </button>
         ) : (
           <Link href="/account" className={btn} title="Sign in to take notes">
+            <Icon name="note" className="h-4 w-4" />
             Note
           </Link>
         )}
@@ -108,6 +115,7 @@ export function VerseToolbar({ verse }: { verse: Verse }) {
           title="Tafsir (Ibn Kathir)"
           aria-pressed={panel === "tafsir"}
         >
+          <Icon name="tafsir" className="h-4 w-4" />
           Tafsir
         </button>
 
@@ -118,6 +126,7 @@ export function VerseToolbar({ verse }: { verse: Verse }) {
           title="Semantically related verses"
           aria-pressed={panel === "related"}
         >
+          <Icon name="related" className="h-4 w-4" />
           Related
         </button>
       </div>

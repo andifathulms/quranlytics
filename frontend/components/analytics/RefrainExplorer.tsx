@@ -17,6 +17,7 @@ import type { PhraseSearch, RepeatedVerse } from "@/lib/api/types";
 
 import { ArabicKeyboard } from "./ArabicKeyboard";
 import { VerseList } from "./VerseList";
+import { Icon } from "@/components/ui/Icon";
 
 const TABS = [
   { key: "phrase", label: "Find a phrase" },
@@ -114,7 +115,7 @@ function PhraseFinder() {
           </div>
           {result.count === 0 ? (
             <EmptyState
-              icon="🔍"
+              icon={<Icon name="search" className="h-8 w-8" />}
               title="No verses found"
               description="No verse contains that exact phrase. Try a shorter or differently-spelled phrase."
             />
@@ -166,7 +167,7 @@ function RepeatedVerses() {
   if (!refrains || refrains.length === 0) {
     return (
       <EmptyState
-        icon="🔁"
+        icon={<Icon name="repeat" className="h-8 w-8" />}
         title="No repeated verses"
         description="Run the verse ingestion commands on the backend, then reload."
       />

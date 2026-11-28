@@ -16,6 +16,7 @@ import {
 
 import { AyahMarker } from "./AyahMarker";
 import { useReaderAudio } from "./ReaderAudio";
+import { Icon } from "@/components/ui/Icon";
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Masked verse: each word is shown, faded, or hidden as a blank of its own
@@ -108,7 +109,8 @@ export function GradeBar({
     return (
       <p className="flex flex-wrap items-center gap-2 text-sm">
         <span className="font-medium text-positive-ink">
-          ✓ {GRADES.find((g) => g.grade === justGraded)?.label}
+          <Icon name="check" className="mr-1 inline h-4 w-4 align-[-3px]" />
+          {GRADES.find((g) => g.grade === justGraded)?.label}
         </span>
         <span className="text-muted">· next review {formatDays(card.interval_days)}</span>
         <button
@@ -214,7 +216,10 @@ export function MemorizeControls({
     <div className="mb-4 space-y-3 rounded-xl border border-border bg-surface-2 p-3 sm:p-4">
       <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
         <div className="flex items-center gap-2">
-          <span className="text-xs font-semibold uppercase tracking-wider text-muted">Hide</span>
+          <span className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-muted">
+            <Icon name="eye-off" className="h-4 w-4" />
+            Hide
+          </span>
           <div role="group" aria-label="How much to hide" className="inline-flex rounded-full bg-surface p-0.5">
             {HIDE_LEVELS.map((h) => (
               <button
@@ -249,7 +254,10 @@ export function MemorizeControls({
 
       <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
         <div className="flex items-center gap-2">
-          <span className="text-xs font-semibold uppercase tracking-wider text-muted">Repeat</span>
+          <span className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-muted">
+            <Icon name="repeat" className="h-4 w-4" />
+            Repeat
+          </span>
           <div role="group" aria-label="Repeat each ayah" className="inline-flex rounded-full bg-surface p-0.5">
             {REPEAT_OPTIONS.map((o) => (
               <button
@@ -265,7 +273,10 @@ export function MemorizeControls({
           </div>
         </div>
         <div className="flex items-center gap-2">
-          <span className="text-xs font-semibold uppercase tracking-wider text-muted">Pause</span>
+          <span className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-muted">
+            <Icon name="pause-after" className="h-4 w-4" />
+            Pause
+          </span>
           <div role="group" aria-label="Pause after each recitation" className="inline-flex rounded-full bg-surface p-0.5">
             {PAUSE_OPTIONS.map((s) => (
               <button
@@ -281,6 +292,7 @@ export function MemorizeControls({
           </div>
         </div>
         <label className="flex items-center gap-1.5 text-xs text-muted">
+          <Icon name="loop" className="h-4 w-4" />
           <input
             type="checkbox"
             checked={loopSurah}

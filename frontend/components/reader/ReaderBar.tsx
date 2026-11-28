@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 
 import { useReaderAudio } from "./ReaderAudio";
 import { ReaderSettingsSheet } from "./ReaderSettingsSheet";
+import { Icon } from "@/components/ui/Icon";
 
 // The three ways people use the reader:
 //   read     — continuous muṣḥaf-style text, minimal chrome (tilāwah)
@@ -83,9 +84,7 @@ export function ReaderBar({
             className="inline-flex h-9 items-center gap-2 rounded-full bg-fg pl-3 pr-3.5 text-sm font-medium text-bg transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
           >
             {active ? (
-              <svg viewBox="0 0 14 14" className="h-3.5 w-3.5" aria-hidden="true">
-                <path d="M3 2h3v10H3zM8 2h3v10H8z" fill="currentColor" />
-              </svg>
+              <Icon name="pause" className="h-4 w-4" />
             ) : (
               <svg viewBox="0 0 14 14" className="h-3.5 w-3.5" aria-hidden="true">
                 <path d="M3.5 1.5v11l9-5.5z" fill="currentColor" />
@@ -105,13 +104,7 @@ export function ReaderBar({
               title={fullscreen.active ? "Exit full screen" : "Distraction-free full screen"}
               className="hidden h-9 w-9 items-center justify-center rounded-full border border-border bg-surface text-fg hover:border-accent/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent sm:flex"
             >
-              <svg viewBox="0 0 16 16" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
-                {fullscreen.active ? (
-                  <path d="M6 2v4H2M10 2v4h4M6 14v-4H2M10 14v-4h4" />
-                ) : (
-                  <path d="M2 6V2h4M14 6V2h-4M2 10v4h4M14 10v4h-4" />
-                )}
-              </svg>
+              <Icon name={fullscreen.active ? "fullscreen-exit" : "fullscreen"} className="h-[18px] w-[18px]" />
             </button>
           )}
 

@@ -5,6 +5,7 @@ import { SurahBrowser } from "@/components/reader/SurahBrowser";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { api } from "@/lib/api/client";
 import type { Surah } from "@/lib/api/types";
+import { Icon } from "@/components/ui/Icon";
 
 export const revalidate = 3600;
 
@@ -52,7 +53,7 @@ export default async function HomePage() {
       {/* Reader lane — the surah index with quick filter. */}
       {surahs.length === 0 ? (
         <EmptyState
-          icon="📖"
+          icon={<Icon name="read" className="h-8 w-8" />}
           title="No surahs loaded yet"
           description={
             <>

@@ -8,6 +8,7 @@ import { wordAudioUrl } from "@/lib/audio";
 import { useLemmaLinks } from "@/lib/hooks/useLemmaLinks";
 import { describeSegment } from "@/lib/morphology";
 import type { Word } from "@/lib/api/types";
+import { Icon } from "@/components/ui/Icon";
 
 const linkBtn =
   "inline-flex min-h-[34px] items-center justify-center rounded-lg px-3 py-1.5 text-center text-xs font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface";
@@ -81,7 +82,7 @@ export function WordTooltip({
             aria-label="Close"
             className="-mr-1 -mt-1 flex h-8 w-8 items-center justify-center rounded-full text-lg text-muted hover:bg-surface-2 hover:text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
           >
-            <span aria-hidden="true">×</span>
+            <Icon name="close" className="h-4 w-4" />
           </button>
         </div>
       </div>

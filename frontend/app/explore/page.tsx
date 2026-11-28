@@ -3,6 +3,7 @@ import { EmptyState } from "@/components/ui/EmptyState";
 import { ToolIntro } from "@/components/ui/ToolIntro";
 import { api } from "@/lib/api/client";
 import type { NumericClaims } from "@/lib/api/types";
+import { Icon } from "@/components/ui/Icon";
 
 export const metadata = { title: "Miracle Facts Explorer · Quranlytics" };
 export const revalidate = 3600;
@@ -26,7 +27,7 @@ export default async function ExplorePage() {
       />
       {!data || data.claims.length === 0 ? (
         <EmptyState
-          icon="🔢"
+          icon={<Icon name="analyze" className="h-8 w-8" />}
           title="No data available"
           description="Run the ingestion + build_frequency_cache commands on the backend, then reload."
         />

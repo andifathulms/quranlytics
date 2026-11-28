@@ -6,6 +6,7 @@ import { SurahOrnament } from "@/components/reader/SurahOrnament";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { api } from "@/lib/api/client";
 import type { Verse } from "@/lib/api/types";
+import { Icon } from "@/components/ui/Icon";
 
 export const revalidate = 3600;
 
@@ -60,7 +61,7 @@ export default async function MushafPage({ params }: { params: { n: string } }) 
 
       {verses.length === 0 ? (
         <EmptyState
-          icon="📖"
+          icon={<Icon name="read" className="h-8 w-8" />}
           title="No verses available"
           description="Run the ingestion commands on the backend, then reload."
         />

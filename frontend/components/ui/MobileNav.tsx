@@ -7,6 +7,7 @@ import { cn } from "@/lib/cn";
 import { NAV_GROUPS } from "@/lib/nav";
 
 import { AuthMenu } from "./AuthMenu";
+import { Icon } from "./Icon";
 
 // Hamburger + slide-in drawer for small screens. Traps focus, closes on Esc /
 // backdrop / navigation, and locks body scroll while open.
@@ -45,9 +46,7 @@ export function MobileNav({ pathname }: { pathname: string }) {
         aria-expanded={open}
         className="rounded p-1.5 text-muted hover:text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
       >
-        <span aria-hidden="true" className="block text-xl leading-none">
-          ☰
-        </span>
+        <Icon name="menu" className="h-6 w-6" />
       </button>
 
       {open && (
@@ -68,9 +67,7 @@ export function MobileNav({ pathname }: { pathname: string }) {
                 aria-label="Close menu"
                 className="rounded p-1 text-muted hover:text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
               >
-                <span aria-hidden="true" className="text-xl leading-none">
-                  ×
-                </span>
+                <Icon name="close" className="h-5 w-5" />
               </button>
             </div>
 
