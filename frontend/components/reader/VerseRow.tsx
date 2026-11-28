@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 
+import { Ornament } from "@/components/brand/Ornament";
 import { ArabicText } from "@/components/ui/ArabicText";
 import { Popover } from "@/components/ui/Popover";
 import { api } from "@/lib/api/client";
@@ -169,6 +170,18 @@ export function VerseRow({
           : undefined
       }
     >
+
+      {verse.sajdah_number != null && (
+        <div className="mb-1 flex">
+          <span
+            className="inline-flex items-center gap-1.5 rounded-full border border-gold/40 bg-waraq/10 px-2.5 py-0.5 text-xs text-gold-ink"
+            title="A verse of prostration (sajdat al-tilāwah)"
+          >
+            <Ornament name="marker-sajdah" className="h-4 w-4 text-gold" />
+            Sajdah
+          </span>
+        </div>
+      )}
 
       {/* Arabic — RTL. Colour-coded (tajwīd) spans, or clickable words.
           In ḥifẓ hide-mode it's blurred until tapped (recall self-test). */}

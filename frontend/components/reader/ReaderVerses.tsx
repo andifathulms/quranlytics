@@ -10,6 +10,8 @@ import {
   useState,
 } from "react";
 
+import { Ornament } from "@/components/brand/Ornament";
+import type { OrnamentName } from "@/components/brand/generated";
 import { ArabicText } from "@/components/ui/ArabicText";
 import { api } from "@/lib/api/client";
 import type { SurahTajwid, TajwidSegment, Verse, Word } from "@/lib/api/types";
@@ -310,16 +312,25 @@ export function ReaderVerses({
           )}
           {visible.map((v, i) => {
             const prev = i > 0 ? visible[i - 1] : null;
-            // A rukūʿ boundary: this verse opens a new thematic paragraph.
-            const newRuku =
-              v.ruku_number > 0 &&
-              prev != null &&
-              v.ruku_number !== prev.ruku_number;
+            // Muṣḥaf divisions that begin at this verse: a new juzʾ (which is
+            // also a new ḥizb), else a new ḥizb, and a new rukūʿ paragraph.
+            const marks: DivisionMark[] = [];
+            if (prev) {
+              if (v.juz_number > 0 && v.juz_number !== prev.juz_number) {
+                marks.push({ ornament: "marker-juz", label: `Juzʾ ${v.juz_number}` });
+              } else if (v.hizb_number > 0 && v.hizb_number !== prev.hizb_number) {
+                marks.push({ ornament: "marker-hizb", label: `Ḥizb ${v.hizb_number}` });
+              }
+              if (v.ruku_number > 0 && v.ruku_number !== prev.ruku_number) {
+                marks.push({
+                  ornament: "marker-ruku",
+                  label: `Rukūʿ ${rukuOrdinal[v.ruku_number] ?? v.ruku_number}`,
+                });
+              }
+            }
             return (
               <Fragment key={v.id}>
-                {newRuku && (
-                  <RukuDivider n={rukuOrdinal[v.ruku_number] ?? v.ruku_number} />
-                )}
+                {marks.length > 0 && <DivisionMarker marks={marks} />}
                 <VerseRow
                   verse={v}
                   words={wordsById?.[v.id]}
@@ -354,19 +365,29 @@ export function ReaderVerses({
   );
 }
 
-// A subtle rukūʿ (thematic paragraph) boundary marker shown between verses
-// where the rukūʿ number changes. ؏ is the traditional mushaf rukūʿ sign.
-function RukuDivider({ n }: { n: number }) {
+interface DivisionMark {
+  ornament: OrnamentName;
+  label: string;
+}
+
+// A quiet divider where a muṣḥaf division begins (juzʾ, ḥizb, rukūʿ), using
+// the brand's margin markers in place of letters or emoji.
+function DivisionMarker({ marks }: { marks: DivisionMark[] }) {
   return (
     <div
       className="my-2 flex items-center gap-3"
-      aria-label={`Start of rukūʿ ${n}`}
+      aria-label={`Start of ${marks.map((m) => m.label).join(", ")}`}
     >
       <span className="h-px flex-1 bg-border" />
-      <span className="inline-flex items-center gap-1.5 rounded-full border border-waraq/40 bg-waraq/10 px-2.5 py-0.5 text-xs text-gold-ink">
-        <ArabicText className="text-sm">؏</ArabicText>
-        Rukūʿ {n}
-      </span>
+      {marks.map((m) => (
+        <span
+          key={m.label}
+          className="inline-flex items-center gap-1.5 rounded-full border border-gold/40 bg-waraq/10 px-2.5 py-0.5 text-xs text-gold-ink"
+        >
+          <Ornament name={m.ornament} className="h-4 w-4 text-gold" />
+          {m.label}
+        </span>
+      ))}
       <span className="h-px flex-1 bg-border" />
     </div>
   );

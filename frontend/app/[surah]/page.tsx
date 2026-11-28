@@ -2,7 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import { ReaderVerses } from "@/components/reader/ReaderVerses";
-import { SurahOrnament } from "@/components/reader/SurahOrnament";
+import { SurahCartouche } from "@/components/reader/SurahOrnament";
 import { ArabicText } from "@/components/ui/ArabicText";
 import { api } from "@/lib/api/client";
 import type { Surah, Verse } from "@/lib/api/types";
@@ -58,10 +58,11 @@ export default async function SurahPage({
       </nav>
 
       <header className="mb-4 flex flex-col items-center gap-1.5 pt-2 text-center">
-        <SurahOrnament />
-        <ArabicText variant="ui" className="text-4xl leading-snug text-gold-ink">
-          {surah.name_arabic}
-        </ArabicText>
+        <SurahCartouche>
+          <ArabicText variant="ui" className="text-3xl leading-none text-gold-ink sm:text-4xl">
+            {surah.name_arabic}
+          </ArabicText>
+        </SurahCartouche>
         <h1 className="font-display text-2xl font-semibold">
           {surah.number}. {surah.name_transliteration}
         </h1>

@@ -1,6 +1,9 @@
-// End-of-ayah marker: the verse number in Arabic-Indic digits inside a double
-// ring, placed after the verse the way a printed muṣḥaf does. It is appended
-// after the Uthmani text and never inserted into it.
+import { Ornament } from "@/components/brand/Ornament";
+
+// End-of-ayah marker: the verse number in Arabic-Indic digits inside the
+// brand's rosette ring, placed after the verse as in a printed muṣḥaf. It is
+// appended after the Uthmani text and never inserted into it. Sized in em so
+// it scales with the verse text.
 
 const AR_DIGITS = "٠١٢٣٤٥٦٧٨٩";
 
@@ -21,9 +24,16 @@ export function AyahMarker({
   return (
     <span
       aria-hidden="true"
-      className={`relative inline-flex h-[1.5em] min-w-[1.5em] shrink-0 select-none items-center justify-center self-center rounded-full border-[1.5px] border-gold px-[0.2em] align-middle font-arabic text-[0.55em] leading-none text-gold-ink before:absolute before:inset-[3px] before:rounded-full before:border before:border-gold/50 ${className}`}
+      className={`relative inline-flex h-[1.6em] w-[1.6em] shrink-0 select-none items-center justify-center self-center align-middle text-gold ${className}`}
     >
-      {toArabicNumber(n)}
+      <Ornament name="ayah-marker" className="absolute inset-0 h-full w-full" />
+      <span
+        className={`relative font-arabic leading-none text-gold-ink ${
+          n >= 100 ? "text-[0.42em]" : "text-[0.5em]"
+        }`}
+      >
+        {toArabicNumber(n)}
+      </span>
     </span>
   );
 }
