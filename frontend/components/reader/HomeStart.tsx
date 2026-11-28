@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 
+import { KhatamPattern } from "@/components/brand/Pattern";
 import { ArabicText } from "@/components/ui/ArabicText";
 import type { Surah } from "@/lib/api/types";
 import { useAuth } from "@/lib/auth/AuthContext";
@@ -83,9 +84,10 @@ export function HomeStart({ surahs }: { surahs: Surah[] }) {
       {last && progress?.last_verse ? (
         <Link
           href={`/${last.number}#${last.number}-${progress.last_verse}`}
-          className="group grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4 rounded-2xl bg-lapis px-5 py-5 text-parchment transition-shadow hover:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg sm:px-6"
+          className="group relative grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4 overflow-hidden rounded-2xl bg-lapis px-5 py-5 text-parchment transition-shadow hover:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg sm:px-6"
         >
-          <div className="min-w-0">
+          <KhatamPattern id="ql-khatam-continue" className="text-waraq opacity-[0.09]" />
+          <div className="relative min-w-0">
             <div className="text-[0.7rem] font-semibold uppercase tracking-wider text-parchment/60">
               Continue reading
             </div>
@@ -99,12 +101,17 @@ export function HomeStart({ surahs }: { surahs: Surah[] }) {
               <div className="h-full rounded-full bg-waraq" style={{ width: `${lastPct}%` }} />
             </div>
           </div>
-          <ArabicText variant="ui" className="text-3xl text-waraq sm:text-4xl">
+          <ArabicText variant="ui" className="relative text-3xl text-waraq sm:text-4xl">
             {last.name_arabic}
           </ArabicText>
         </Link>
       ) : (
-        <div className="rounded-2xl border border-border bg-surface px-5 py-6 sm:px-7">
+        <div className="relative overflow-hidden rounded-2xl border border-border bg-surface px-5 py-6 sm:px-7">
+          <KhatamPattern
+            id="ql-khatam-welcome"
+            className="text-fg opacity-[0.05] [mask-image:linear-gradient(to_left,black,transparent_70%)]"
+          />
+          <div className="relative">
           <ArabicText className="block text-2xl leading-loose text-gold-ink">
             بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ
           </ArabicText>
@@ -136,6 +143,7 @@ export function HomeStart({ surahs }: { surahs: Surah[] }) {
               <kbd className="rounded border border-border bg-surface-2 px-1.5 py-0.5 text-xs">/</kbd>{" "}
               to search a verse, word, or 2:255
             </span>
+          </div>
           </div>
         </div>
       )}

@@ -111,6 +111,7 @@ const collect = (folder, skip = () => false) =>
 
 const icons = collect("icons");
 const ornaments = collect("ornaments", (f) => f.includes("sample"));
+const patterns = { khatam: entry(readSvg("pattern/khatam-tile.svg")) };
 const logo = {
   lockup: entry(themed(readSvg("lockup/quranlytics-lockup-horizontal-kerned-lapis.svg"))),
   symbol: entry(themed(readSvg("symbol/quranlytics-symbol-lapis.svg"))),
@@ -137,6 +138,8 @@ export const ORNAMENTS = ${JSON.stringify(ornaments, null, 2)} as const satisfie
 export type OrnamentName = keyof typeof ORNAMENTS;
 
 export const LOGO = ${JSON.stringify(logo, null, 2)} as const satisfies Record<string, SvgAsset>;
+
+export const PATTERNS = ${JSON.stringify(patterns, null, 2)} as const satisfies Record<string, SvgAsset>;
 `;
 mkdirSync(dirname(GEN), { recursive: true });
 writeFileSync(GEN, ts);

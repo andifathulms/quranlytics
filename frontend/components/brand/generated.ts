@@ -512,3 +512,14 @@ export const LOGO = {
     "body": "<g transform=\"translate(110 110) scale(1)\"><polygon points=\"99,0 70,29 70,70 29,70 0,99 -29,70 -70,70 -70,29 -99,0 -70,-29 -70,-70 -29,-70 0,-99 29,-70 70,-70 70,-29\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"16\"></polygon><rect x=\"-26\" y=\"-26\" width=\"52\" height=\"52\" fill=\"var(--color-gold)\"></rect></g>"
   }
 } as const satisfies Record<string, SvgAsset>;
+
+export const PATTERNS = {
+  "khatam": {
+    "viewBox": "0 0 80 80",
+    "props": {
+      "fill": "none",
+      "stroke": "currentColor"
+    },
+    "body": "<g stroke-width=\"1\"><rect x=\"23\" y=\"23\" width=\"34\" height=\"34\"></rect><rect x=\"23\" y=\"23\" width=\"34\" height=\"34\" transform=\"rotate(45 40 40)\"></rect><rect x=\"-17\" y=\"-17\" width=\"34\" height=\"34\"></rect><rect x=\"-17\" y=\"-17\" width=\"34\" height=\"34\" transform=\"rotate(45 0 0)\"></rect><rect x=\"63\" y=\"-17\" width=\"34\" height=\"34\"></rect><rect x=\"63\" y=\"-17\" width=\"34\" height=\"34\" transform=\"rotate(45 80 0)\"></rect><rect x=\"-17\" y=\"63\" width=\"34\" height=\"34\"></rect><rect x=\"-17\" y=\"63\" width=\"34\" height=\"34\" transform=\"rotate(45 0 80)\"></rect><rect x=\"63\" y=\"63\" width=\"34\" height=\"34\"></rect><rect x=\"63\" y=\"63\" width=\"34\" height=\"34\" transform=\"rotate(45 80 80)\"></rect><path d=\"M64 40H80M0 40H16M40 0V16M40 64V80M17 17L23 23M63 17L57 23M17 63L23 57M63 63L57 57\"></path></g>"
+  }
+} as const satisfies Record<string, SvgAsset>;

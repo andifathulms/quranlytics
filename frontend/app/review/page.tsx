@@ -5,6 +5,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 import { GradeBar, MaskedWords } from "@/components/reader/Memorize";
 import { EmptyState } from "@/components/ui/EmptyState";
+import { Icon } from "@/components/ui/Icon";
 import { Spinner } from "@/components/ui/Spinner";
 import { auth } from "@/lib/api/auth";
 import type { HifzCard, HifzDueCard, HifzGrade } from "@/lib/api/types";
@@ -139,6 +140,7 @@ export default function ReviewPage() {
       <div className="space-y-6">
         <Header />
         <EmptyState
+          icon={<Icon name="review" className="h-8 w-8" />}
           title="Sign in to keep a review schedule"
           description="Memorize mode works for everyone. Signing in saves how well you knew each ayah, so the ones you're forgetting come back at the right time."
           action={
@@ -174,6 +176,7 @@ export default function ReviewPage() {
 
       {queue !== null && queue.length === 0 && (
         <EmptyState
+          icon={<Icon name="check" className="h-8 w-8" />}
           title="Nothing due today"
           description={
             all.length > 0 ? (
