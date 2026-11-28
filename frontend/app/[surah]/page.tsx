@@ -44,8 +44,8 @@ export default async function SurahPage({
 
   return (
     <div>
-      <nav className="mb-4 text-sm text-lapis/60">
-        <Link href="/" className="hover:text-khatulistiwa">
+      <nav className="mb-4 text-sm text-muted">
+        <Link href="/" className="hover:text-accent">
           ← All surahs
         </Link>
       </nav>
@@ -71,7 +71,7 @@ export default async function SurahPage({
 
       {showBismillah && (
         <div className="mb-6 text-center">
-          <ArabicText className="text-3xl text-khatulistiwa">
+          <ArabicText className="text-3xl text-accent">
             {BISMILLAH}
           </ArabicText>
         </div>

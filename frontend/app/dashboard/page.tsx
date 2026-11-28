@@ -18,7 +18,7 @@ export default function DashboardPage() {
   }, [ready, user, router]);
 
   if (!ready || !user) {
-    return <p className="text-lapis/50 dark:text-parchment/50">Loading…</p>;
+    return <p className="text-muted">Loading…</p>;
   }
 
   const bookmarkList = Array.from(bookmarks.values());
@@ -29,20 +29,20 @@ export default function DashboardPage() {
       <header className="flex flex-wrap items-end justify-between gap-3">
         <div>
           <h1 className="font-display text-3xl">Salam, {user.username}</h1>
-          <p className="text-lapis/60 dark:text-parchment/60">
+          <p className="text-muted">
             Your saved verses, notes, and discoveries.
           </p>
         </div>
         <div className="flex gap-2 text-sm">
           <Link
             href="/saved"
-            className="rounded-lg border border-khatulistiwa px-3 py-1.5 text-khatulistiwa hover:bg-sand/40"
+            className="rounded-lg border border-accent px-3 py-1.5 text-accent hover:bg-surface-2"
           >
             Manage saved
           </Link>
           <Link
             href={`/u/${user.username}`}
-            className="rounded-lg border border-khatulistiwa px-3 py-1.5 text-khatulistiwa hover:bg-sand/40"
+            className="rounded-lg border border-accent px-3 py-1.5 text-accent hover:bg-surface-2"
           >
             My public profile
           </Link>
@@ -64,7 +64,7 @@ export default function DashboardPage() {
             {progress.last_verse_key ? (
               <Link
                 href={`/${progress.last_surah}`}
-                className="mt-1 inline-block font-display text-2xl text-khatulistiwa hover:underline"
+                className="mt-1 inline-block font-display text-2xl text-accent hover:underline"
               >
                 Surah {progress.last_surah} · ayah {progress.last_verse} →
               </Link>
@@ -124,7 +124,7 @@ export default function DashboardPage() {
           Bookmarks <Badge tone="gold">{bookmarkList.length}</Badge>
         </h2>
         {bookmarkList.length === 0 ? (
-          <p className="text-sm text-lapis/50 dark:text-parchment/50">
+          <p className="text-sm text-muted">
             No bookmarks yet — tap ☆ on any verse in the reader.
           </p>
         ) : (
@@ -143,7 +143,7 @@ export default function DashboardPage() {
           Notes <Badge tone="emerald">{noteList.length}</Badge>
         </h2>
         {noteList.length === 0 ? (
-          <p className="text-sm text-lapis/50 dark:text-parchment/50">
+          <p className="text-sm text-muted">
             No notes yet — tap ✎ on any verse to write one.
           </p>
         ) : (
@@ -151,10 +151,10 @@ export default function DashboardPage() {
             {noteList.map((n) => (
               <Card key={n.id}>
                 <div className="flex items-center justify-between">
-                  <span className="font-mono text-xs text-khatulistiwa">
+                  <span className="font-mono text-xs text-accent">
                     {n.verse_key}
                   </span>
-                  <span className="text-xs text-lapis/40 dark:text-parchment/40">
+                  <span className="text-xs text-muted">
                     {new Date(n.updated_at).toLocaleDateString()}
                   </span>
                 </div>
@@ -196,7 +196,7 @@ function GoalCard({
               className={`rounded px-2 py-1 transition-colors ${
                 goal === g
                   ? "bg-khatulistiwa text-parchment"
-                  : "border border-sand text-muted hover:text-fg"
+                  : "border border-border text-muted hover:text-fg"
               }`}
             >
               {g === 0 ? "Off" : `${g}/day`}
@@ -222,7 +222,7 @@ function GoalCard({
           </div>
           <p className="mt-2 text-sm text-muted">
             {met ? (
-              <span className="text-[#1e7e44] dark:text-emerald">
+              <span className="text-positive-ink">
                 ✓ Goal met — {today} new ayahs today. Baarak Allāhu fīk!
               </span>
             ) : (

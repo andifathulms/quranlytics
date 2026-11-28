@@ -16,8 +16,10 @@
   --color-fg: #0d1b2a; /* primary text (lapis) */
   --color-muted: #5a6472; /* secondary text */
   --color-accent: #1b4f72; /* interactive accent (khatulistiwa) */
-  --color-gold: #c9a84c; /* highlights (waraq) */
-  --color-positive: #2ecc71; /* positive data (emerald) */
+  --color-gold: #c9a84c; /* highlights (waraq) — fills, rings, ornaments only */
+  --color-gold-ink: #7a5d14; /* waraq for TEXT — 5.4:1 on parchment */
+  --color-positive: #2ecc71; /* positive data (emerald) — fills only */
+  --color-positive-ink: #1a6e3b; /* emerald for TEXT — 5.6:1 on parchment */
   --color-danger: #b91c1c; /* errors */
 
   /* Back-compat aliases for the old variable names. */
@@ -36,7 +38,9 @@
   --color-muted: #7c6a4d;
   --color-accent: #1b4f72;
   --color-gold: #b08a2e;
+  --color-gold-ink: #6b500f;
   --color-positive: #2ecc71;
+  --color-positive-ink: #1a6e3b;
   --color-danger: #b91c1c;
 
   --background: var(--color-bg);
@@ -52,7 +56,9 @@
   --color-muted: #9ca8b5;
   --color-accent: #5b8fb0; /* lighter for contrast on dark */
   --color-gold: #c9a84c;
+  --color-gold-ink: #e3c46e; /* 10.3:1 on lapis */
   --color-positive: #2ecc71;
+  --color-positive-ink: #5fd08f;
   --color-danger: #f87171;
 }
 
@@ -121,7 +127,7 @@ body {
   margin: 0.75rem 0 0.25rem;
 }
 .tafsir-body b {
-  color: #1b4f72;
+  color: var(--color-accent);
 }
 
 /* Print / "Save as PDF": show only the discovery share card. */

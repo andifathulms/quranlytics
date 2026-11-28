@@ -36,9 +36,9 @@ export function Card({
 type BadgeTone = "gold" | "emerald" | "blue" | "neutral" | "danger" | "accent";
 
 const badgeTones: Record<BadgeTone, string> = {
-  gold: "bg-waraq/20 text-[#8a6d1f] dark:text-waraq",
-  emerald: "bg-emerald/20 text-[#1e7e44] dark:text-emerald",
-  blue: "bg-khatulistiwa/15 text-khatulistiwa dark:text-accent",
+  gold: "bg-waraq/20 text-gold-ink",
+  emerald: "bg-emerald/20 text-positive-ink",
+  blue: "bg-khatulistiwa/15 text-accent",
   neutral: "bg-surface-2 text-muted",
   danger: "bg-danger/15 text-danger",
   accent: "bg-accent/15 text-accent",

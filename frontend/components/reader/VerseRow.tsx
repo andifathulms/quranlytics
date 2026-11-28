@@ -108,16 +108,16 @@ export function VerseRow({
     <article
       ref={articleRef}
       id={`${verse.surah_number}-${verse.number}`}
-      className={`scroll-mt-20 rounded-lg border-b border-sand px-3 py-6 transition-colors dark:border-khatulistiwa/30 ${
+      className={`scroll-mt-20 rounded-lg border-b border-border px-3 py-6 transition-colors ${
         isPlaying ? "bg-waraq/10 ring-1 ring-waraq/40" : ""
       }`}
     >
       <div className="mb-2 flex items-center gap-2">
-        <span className="rounded-full bg-waraq/20 px-2 py-0.5 font-mono text-xs text-[#8a6d1f] dark:text-waraq">
+        <span className="rounded-full bg-waraq/20 px-2 py-0.5 font-mono text-xs text-gold-ink">
           {verse.verse_key}
         </span>
         {isPlaying && (
-          <span className="text-xs text-khatulistiwa">▶ playing</span>
+          <span className="text-xs text-accent">▶ playing</span>
         )}
       </div>
 
@@ -127,7 +127,7 @@ export function VerseRow({
       {concealed && (
         <button
           onClick={() => setRevealed(true)}
-          className="absolute inset-0 z-10 flex items-center justify-center rounded text-sm text-khatulistiwa"
+          className="absolute inset-0 z-10 flex items-center justify-center rounded text-sm text-accent"
           aria-label="Reveal verse"
         >
           👁 Tap to reveal
@@ -198,18 +198,18 @@ export function VerseRow({
       <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2">
         {en && (
           <div>
-            <div className="text-xs font-semibold uppercase tracking-wide text-lapis/50 dark:text-parchment/50">
+            <div className="text-xs font-semibold uppercase tracking-wide text-muted">
               English · {en.translator}
             </div>
-            <p className="text-sm text-lapis/90 dark:text-parchment/80">{en.text}</p>
+            <p className="text-sm text-fg">{en.text}</p>
           </div>
         )}
         {id && (
           <div>
-            <div className="text-xs font-semibold uppercase tracking-wide text-lapis/50 dark:text-parchment/50">
+            <div className="text-xs font-semibold uppercase tracking-wide text-muted">
               Indonesia · {id.translator}
             </div>
-            <p className="text-sm text-lapis/90 dark:text-parchment/80">{id.text}</p>
+            <p className="text-sm text-fg">{id.text}</p>
           </div>
         )}
       </div>

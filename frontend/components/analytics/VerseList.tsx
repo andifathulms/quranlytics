@@ -45,7 +45,7 @@ export function VerseList({
     .map((t) => variants(t));
 
   return (
-    <div className="divide-y divide-sand">
+    <div className="divide-y divide-border">
       {verses.map((v) => {
         const en = v.translations.find((t) => t.language === "en");
         const id = v.translations.find((t) => t.language === "id");
@@ -53,7 +53,7 @@ export function VerseList({
           <article key={v.id} className="py-4">
             <Link
               href={`/${v.surah_number}#${v.surah_number}-${v.number}`}
-              className="font-mono text-xs text-khatulistiwa hover:underline"
+              className="font-mono text-xs text-accent hover:underline"
             >
               {v.verse_key}
             </Link>

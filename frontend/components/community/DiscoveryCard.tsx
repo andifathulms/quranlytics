@@ -15,7 +15,7 @@ const TONE: Record<string, "gold" | "emerald" | "blue"> = {
 
 export function DiscoveryCard({ discovery }: { discovery: Discovery }) {
   return (
-    <div className="flex gap-3 rounded-lg border border-sand bg-white/70 p-4 dark:bg-lapis/30">
+    <div className="flex gap-3 rounded-lg border border-border bg-surface p-4">
       <VoteButtons
         discoveryId={discovery.id}
         initialScore={discovery.vote_score}
@@ -29,18 +29,18 @@ export function DiscoveryCard({ discovery }: { discovery: Discovery }) {
           {!discovery.is_public && <Badge tone="gold">private</Badge>}
         </div>
         <Link href={`/discoveries/${discovery.id}`}>
-          <h3 className="mt-1 font-display text-lg hover:text-khatulistiwa">
+          <h3 className="mt-1 font-display text-lg hover:text-accent">
             {discovery.title}
           </h3>
         </Link>
-        <p className="line-clamp-2 text-sm text-lapis/70 dark:text-parchment/70">
+        <p className="line-clamp-2 text-sm text-muted">
           {discovery.body}
         </p>
-        <div className="mt-2 text-xs text-lapis/50 dark:text-parchment/50">
+        <div className="mt-2 text-xs text-muted">
           by{" "}
           <Link
             href={`/u/${discovery.author_username}`}
-            className="hover:text-khatulistiwa"
+            className="hover:text-accent"
           >
             {discovery.author_username}
           </Link>{" "}

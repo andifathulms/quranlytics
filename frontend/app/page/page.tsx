@@ -17,7 +17,7 @@ export default function PageIndexPage() {
           <Link
             key={n}
             href={`/page/${n}`}
-            className="rounded-lg border border-sand py-2 text-center text-sm text-fg transition-colors hover:border-khatulistiwa hover:bg-sand/30"
+            className="rounded-lg border border-border py-2 text-center text-sm text-fg transition-colors hover:border-accent hover:bg-surface-2"
           >
             {n}
           </Link>

@@ -51,7 +51,7 @@ export default function AccountPage() {
               className={`rounded-full px-3 py-1 ${
                 mode === m
                   ? "bg-khatulistiwa text-parchment"
-                  : "border border-sand text-lapis/70"
+                  : "border border-border text-muted"
               }`}
             >
               {m === "login" ? "Sign in" : "Create account"}
@@ -66,7 +66,7 @@ export default function AccountPage() {
             placeholder="Username"
             autoComplete="username"
             required
-            className="w-full rounded-lg border border-sand bg-white px-3 py-2 text-lapis focus:border-khatulistiwa focus:outline-none"
+            className="w-full rounded-lg border border-border bg-surface px-3 py-2 text-fg focus:border-accent focus:outline-none"
           />
           {mode === "register" && (
             <input
@@ -75,7 +75,7 @@ export default function AccountPage() {
               placeholder="Email"
               type="email"
               autoComplete="email"
-              className="w-full rounded-lg border border-sand bg-white px-3 py-2 text-lapis focus:border-khatulistiwa focus:outline-none"
+              className="w-full rounded-lg border border-border bg-surface px-3 py-2 text-fg focus:border-accent focus:outline-none"
             />
           )}
           <input
@@ -85,9 +85,9 @@ export default function AccountPage() {
             type="password"
             autoComplete={mode === "login" ? "current-password" : "new-password"}
             required
-            className="w-full rounded-lg border border-sand bg-white px-3 py-2 text-lapis focus:border-khatulistiwa focus:outline-none"
+            className="w-full rounded-lg border border-border bg-surface px-3 py-2 text-fg focus:border-accent focus:outline-none"
           />
-          {error && <p className="text-sm text-red-600">{error}</p>}
+          {error && <p className="text-sm text-danger">{error}</p>}
           <button
             type="submit"
             disabled={busy}

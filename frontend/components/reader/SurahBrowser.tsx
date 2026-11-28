@@ -48,11 +48,11 @@ export function SurahBrowser({ surahs }: { surahs: Surah[] }) {
               <div className="text-xs uppercase tracking-wide text-muted">
                 Continue reading
               </div>
-              <div className="font-medium text-khatulistiwa">
+              <div className="font-medium text-accent">
                 Surah {progress.last_surah} · ayah {progress.last_verse}
               </div>
             </div>
-            <span className="text-2xl text-khatulistiwa">▶</span>
+            <span className="text-2xl text-accent">▶</span>
           </Card>
         </Link>
       )}
@@ -92,13 +92,13 @@ export function SurahBrowser({ surahs }: { surahs: Surah[] }) {
                   <div className="flex items-center justify-between">
                     <div>
                       <div className="flex items-center gap-2">
-                        <span className="font-mono text-gold">{s.number}</span>
+                        <span className="font-mono text-gold-ink">{s.number}</span>
                         <span className="font-medium">
                           {s.name_transliteration}
                         </span>
                         {completed && (
                           <span
-                            className="text-[#1e7e44] dark:text-emerald"
+                            className="text-positive-ink"
                             title="Completed"
                           >
                             ✓
@@ -111,7 +111,7 @@ export function SurahBrowser({ surahs }: { surahs: Surah[] }) {
                           <>
                             {" · "}
                             <span
-                              className="text-gold"
+                              className="text-gold-ink"
                               title="Order of revelation"
                             >
                               #{s.revelation_order} revealed

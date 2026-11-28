@@ -21,7 +21,7 @@ export default function JuzIndexPage() {
               <div className="text-xs uppercase tracking-wide text-muted">
                 Juzʾ
               </div>
-              <div className="font-display text-3xl text-khatulistiwa">{n}</div>
+              <div className="font-display text-3xl text-accent">{n}</div>
             </Card>
           </Link>
         ))}

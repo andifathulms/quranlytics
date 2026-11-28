@@ -35,7 +35,7 @@ export default function DiscoveriesPage() {
       <header className="flex flex-wrap items-end justify-between gap-3">
         <div>
           <h1 className="font-display text-3xl">Community Discoveries</h1>
-          <p className="text-lapis/60 dark:text-parchment/60">
+          <p className="text-muted">
             Patterns and findings shared by readers. Vote what resonates.
           </p>
         </div>
@@ -47,7 +47,7 @@ export default function DiscoveriesPage() {
             + Share a discovery
           </Link>
         ) : (
-          <Link href="/account" className="text-sm text-khatulistiwa hover:underline">
+          <Link href="/account" className="text-sm text-accent hover:underline">
             Sign in to share →
           </Link>
         )}
@@ -59,7 +59,7 @@ export default function DiscoveriesPage() {
             <button
               key={s}
               onClick={() => setSort(s)}
-              className={`rounded-full px-3 py-1 ${sort === s ? "bg-khatulistiwa text-parchment" : "border border-sand text-lapis/70 dark:text-parchment/70"}`}
+              className={`rounded-full px-3 py-1 ${sort === s ? "bg-khatulistiwa text-parchment" : "border border-border text-muted"}`}
             >
               {s === "recent" ? "Recent" : "Top"}
             </button>
@@ -68,7 +68,7 @@ export default function DiscoveriesPage() {
         <select
           value={category}
           onChange={(e) => setCategory(e.target.value)}
-          className="rounded-lg border border-sand bg-white px-3 py-1.5 text-lapis focus:outline-none"
+          className="rounded-lg border border-border bg-surface px-3 py-1.5 text-fg focus:outline-none"
         >
           {CATEGORIES.map((c) => (
             <option key={c} value={c}>
@@ -79,9 +79,9 @@ export default function DiscoveriesPage() {
       </div>
 
       {loading ? (
-        <p className="text-lapis/50 dark:text-parchment/50">Loading…</p>
+        <p className="text-muted">Loading…</p>
       ) : items.length === 0 ? (
-        <p className="text-lapis/50 dark:text-parchment/50">
+        <p className="text-muted">
           No discoveries yet. Be the first to share one.
         </p>
       ) : (

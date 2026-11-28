@@ -170,7 +170,7 @@ export function ReaderVerses({
       <div ref={fs.ref} className="reader-immersive">
       {progress && furthest > 0 && (
         <div className="mb-4 flex items-center gap-3 text-sm">
-          <span className={surahCompleted ? "text-[#1e7e44] dark:text-emerald" : "text-muted"}>
+          <span className={surahCompleted ? "text-positive-ink" : "text-muted"}>
             {surahCompleted ? "✓ Completed" : `Ayah ${furthest} of ${total}`}
           </span>
           <div className="h-1.5 w-full max-w-xs overflow-hidden rounded-full bg-surface-2">
@@ -182,16 +182,16 @@ export function ReaderVerses({
         </div>
       )}
 
-      <div className="mb-4 flex flex-wrap items-center gap-3 border-b border-sand pb-3 dark:border-khatulistiwa/30">
+      <div className="mb-4 flex flex-wrap items-center gap-3 border-b border-border pb-3">
         <AudioControls />
-        <span className="mx-1 hidden h-4 w-px bg-sand sm:inline-block" />
+        <span className="mx-1 hidden h-4 w-px bg-border sm:inline-block" />
         <button
           onClick={toggleReading}
           aria-pressed={reading}
           className={`rounded-lg border px-3 py-1.5 text-sm transition-colors ${
             reading
-              ? "border-waraq bg-waraq/15 text-waraq"
-              : "border-sand text-lapis/70 hover:text-lapis dark:text-parchment/70"
+              ? "border-waraq bg-waraq/15 text-gold-ink"
+              : "border-border text-muted hover:text-fg"
           }`}
         >
           📖 Reading mode {reading ? "on" : "off"}
@@ -203,8 +203,8 @@ export function ReaderVerses({
             aria-pressed={fs.active}
             className={`rounded-lg border px-3 py-1.5 text-sm transition-colors ${
               fs.active
-                ? "border-waraq bg-waraq/15 text-waraq"
-                : "border-sand text-lapis/70 hover:text-lapis dark:text-parchment/70"
+                ? "border-waraq bg-waraq/15 text-gold-ink"
+                : "border-border text-muted hover:text-fg"
             }`}
             title="Distraction-free reading"
           >
@@ -218,8 +218,8 @@ export function ReaderVerses({
               aria-pressed={on}
               className={`rounded-lg border px-3 py-1.5 text-sm transition-colors ${
                 on
-                  ? "border-waraq bg-waraq/15 text-waraq"
-                  : "border-sand text-lapis/70 hover:text-lapis dark:text-parchment/70"
+                  ? "border-waraq bg-waraq/15 text-gold-ink"
+                  : "border-border text-muted hover:text-fg"
               }`}
             >
               🎨 Tajwīd colours {on ? "on" : "off"}
@@ -229,8 +229,8 @@ export function ReaderVerses({
               aria-pressed={memorize}
               className={`rounded-lg border px-3 py-1.5 text-sm transition-colors ${
                 memorize
-                  ? "border-waraq bg-waraq/15 text-waraq"
-                  : "border-sand text-lapis/70 hover:text-lapis dark:text-parchment/70"
+                  ? "border-waraq bg-waraq/15 text-gold-ink"
+                  : "border-border text-muted hover:text-fg"
               }`}
             >
               🧠 Memorize {memorize ? "on" : "off"}
@@ -240,7 +240,7 @@ export function ReaderVerses({
         {on && loading && (
           <span className="text-xs text-muted">Loading colours…</span>
         )}
-        <span className="mx-1 ml-auto hidden h-4 w-px bg-sand sm:inline-block" />
+        <span className="mx-1 ml-auto hidden h-4 w-px bg-border sm:inline-block" />
         <VerseRangeFilter
           surahId={surahId}
           maxAyah={maxAyah}
@@ -293,7 +293,7 @@ export function ReaderVerses({
           </span>
           <button
             onClick={() => setRange(null)}
-            className="rounded border border-sand px-2 py-0.5 text-xs hover:text-khatulistiwa"
+            className="rounded border border-border px-2 py-0.5 text-xs hover:text-accent"
           >
             Show all
           </button>
@@ -349,12 +349,12 @@ function RukuDivider({ n }: { n: number }) {
       className="my-2 flex items-center gap-3"
       aria-label={`Start of rukūʿ ${n}`}
     >
-      <span className="h-px flex-1 bg-sand dark:bg-khatulistiwa/30" />
-      <span className="inline-flex items-center gap-1.5 rounded-full border border-waraq/40 bg-waraq/10 px-2.5 py-0.5 text-xs text-[#8a6d1f] dark:text-waraq">
+      <span className="h-px flex-1 bg-border" />
+      <span className="inline-flex items-center gap-1.5 rounded-full border border-waraq/40 bg-waraq/10 px-2.5 py-0.5 text-xs text-gold-ink">
         <ArabicText className="text-sm">؏</ArabicText>
         Rukūʿ {n}
       </span>
-      <span className="h-px flex-1 bg-sand dark:bg-khatulistiwa/30" />
+      <span className="h-px flex-1 bg-border" />
     </div>
   );
 }
@@ -425,12 +425,12 @@ function VerseRangeFilter({
         aria-label={`Look up a verse or range (1 to ${maxAyah})`}
         aria-invalid={err}
         className={`w-28 rounded-lg border bg-surface px-2 py-1.5 text-sm text-fg focus:outline-none ${
-          err ? "border-red-500" : "border-sand focus:border-khatulistiwa"
+          err ? "border-danger" : "border-border focus:border-accent"
         }`}
       />
       <button
         type="submit"
-        className="rounded-lg border border-khatulistiwa px-2.5 py-1.5 text-sm text-khatulistiwa hover:bg-sand/40"
+        className="rounded-lg border border-accent px-2.5 py-1.5 text-sm text-accent hover:bg-surface-2"
       >
         Go
       </button>
@@ -441,7 +441,7 @@ function VerseRangeFilter({
             onApply(null);
             setVal("");
           }}
-          className="text-xs text-muted hover:text-khatulistiwa"
+          className="text-xs text-muted hover:text-accent"
         >
           clear
         </button>
@@ -490,8 +490,8 @@ function HifzControls({
             onClick={() => setRepeat(o.value)}
             className={`rounded px-2 py-1 text-xs transition-colors ${
               repeat === o.value
-                ? "bg-waraq/30 text-waraq"
-                : "text-lapis/60 hover:bg-waraq/15 dark:text-parchment/60"
+                ? "bg-waraq/30 text-gold-ink"
+                : "text-muted hover:bg-waraq/15"
             }`}
           >
             {o.label}
@@ -528,7 +528,7 @@ function AudioControls() {
     <div className="flex items-center gap-2">
       <button
         onClick={() => (active ? pause() : playSurah())}
-        className="rounded-lg border border-khatulistiwa px-3 py-1.5 text-sm text-khatulistiwa hover:bg-sand/40"
+        className="rounded-lg border border-accent px-3 py-1.5 text-sm text-accent hover:bg-surface-2"
         title={active ? "Pause recitation" : "Play the whole surah"}
       >
         {active ? "❚❚ Pause" : "▶ Play surah"}
@@ -537,7 +537,7 @@ function AudioControls() {
         value={reciterId}
         onChange={(e) => setReciterId(e.target.value)}
         aria-label="Reciter"
-        className="rounded-lg border border-sand bg-surface px-2 py-1.5 text-xs text-fg focus:border-khatulistiwa focus:outline-none"
+        className="rounded-lg border border-border bg-surface px-2 py-1.5 text-xs text-fg focus:border-accent focus:outline-none"
       >
         {RECITERS.map((r) => (
           <option key={r.id} value={r.id}>

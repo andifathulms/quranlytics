@@ -28,7 +28,7 @@ export function StructureTabs({ surahs }: { surahs: Surah[] }) {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-sand dark:border-khatulistiwa/40">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border">
         <div className="flex flex-wrap gap-2">
           {TABS.map((t) => (
             <button
@@ -36,8 +36,8 @@ export function StructureTabs({ surahs }: { surahs: Surah[] }) {
               onClick={() => setTab(t.key)}
               className={`-mb-px border-b-2 px-3 py-2 text-sm transition-colors ${
                 tab === t.key
-                  ? "border-waraq text-waraq"
-                  : "border-transparent text-lapis/60 hover:text-lapis dark:text-parchment/60 dark:hover:text-parchment"
+                  ? "border-waraq text-gold-ink"
+                  : "border-transparent text-muted hover:text-fg"
               }`}
             >
               {t.label}

@@ -111,7 +111,7 @@ function FlowAyah({ verse, tappable }: { verse: Verse; tappable: boolean }) {
         title={tappable ? "Tap for translation" : undefined}
       >
         {verse.text_uthmani}
-        <span className="mx-1.5 inline-flex h-8 w-8 items-center justify-center rounded-full border border-waraq align-middle text-base text-waraq">
+        <span className="mx-1.5 inline-flex h-8 w-8 items-center justify-center rounded-full border border-waraq align-middle text-base text-gold-ink">
           {toArabicNumber(verse.number)}
         </span>{" "}
       </span>
@@ -149,7 +149,7 @@ export function ReadingFlow({ verses }: { verses: Verse[] }) {
       {pages.map(({ page, verses: pageVerses }) => (
         <div
           key={`${page}-${pageVerses[0]?.id}`}
-          className="rounded-lg border border-sand bg-surface px-5 py-8 shadow-sm dark:border-khatulistiwa/30"
+          className="rounded-lg border border-border bg-surface px-5 py-8 shadow-sm"
         >
           <ArabicText
             className="block text-justify quran-verse leading-[2.7] text-fg"
@@ -161,7 +161,7 @@ export function ReadingFlow({ verses }: { verses: Verse[] }) {
           </ArabicText>
 
           {showInline && (
-            <div className="mt-6 space-y-4 border-t border-sand pt-4 dark:border-khatulistiwa/30">
+            <div className="mt-6 space-y-4 border-t border-border pt-4">
               {pageVerses.map((v) => (
                 <div key={v.id} className="flex gap-3">
                   <span className="mt-0.5 shrink-0 font-mono text-xs text-muted">
@@ -173,7 +173,7 @@ export function ReadingFlow({ verses }: { verses: Verse[] }) {
             </div>
           )}
 
-          <div className="mt-6 border-t border-sand pt-3 text-center text-xs text-muted dark:border-khatulistiwa/30">
+          <div className="mt-6 border-t border-border pt-3 text-center text-xs text-muted">
             ﴿ {page} ﴾
           </div>
         </div>

@@ -115,7 +115,7 @@ export default function RareWordsPage() {
                     <div className="min-w-0">
                       <div className="flex items-center gap-2">
                         <Link href={`/analyze/root?root=${encodeURIComponent(r.root_key)}`}>
-                          <ArabicText className="text-2xl hover:text-khatulistiwa">
+                          <ArabicText className="text-2xl hover:text-accent">
                             {r.root}
                           </ArabicText>
                         </Link>
@@ -129,7 +129,7 @@ export default function RareWordsPage() {
                     {r.verse_key && (
                       <Link
                         href={`/${r.verse_key.split(":")[0]}#${r.verse_key.replace(":", "-")}`}
-                        className="shrink-0 font-mono text-xs text-khatulistiwa hover:underline"
+                        className="shrink-0 font-mono text-xs text-accent hover:underline"
                       >
                         {r.verse_key}
                       </Link>
@@ -151,7 +151,7 @@ export default function RareWordsPage() {
                       {w.root && (
                         <Link
                           href={`/analyze/root?root=${encodeURIComponent(w.root_key || w.root)}`}
-                          className="mt-1 inline-flex items-center gap-1 text-xs text-muted hover:text-khatulistiwa"
+                          className="mt-1 inline-flex items-center gap-1 text-xs text-muted hover:text-accent"
                           title={
                             typeof w.root_count === "number" && w.root_count >= 20
                               ? "A rare form of a common root"
@@ -163,7 +163,7 @@ export default function RareWordsPage() {
                           {typeof w.root_count === "number" && (
                             <span
                               className={
-                                w.root_count >= 20 ? "font-medium text-waraq" : ""
+                                w.root_count >= 20 ? "font-medium text-gold-ink" : ""
                               }
                             >
                               · {w.root_count}×
@@ -175,7 +175,7 @@ export default function RareWordsPage() {
                     {w.verse_key && (
                       <Link
                         href={`/${w.verse_key.split(":")[0]}?hl=${encodeURIComponent(w.lemma)}#${w.verse_key.replace(":", "-")}`}
-                        className="shrink-0 font-mono text-xs text-khatulistiwa hover:underline"
+                        className="shrink-0 font-mono text-xs text-accent hover:underline"
                       >
                         {w.verse_key}
                       </Link>

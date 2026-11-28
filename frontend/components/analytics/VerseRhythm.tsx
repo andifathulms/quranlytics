@@ -165,7 +165,7 @@ export function VerseRhythm({
                   key={v.verse_key}
                   title={`${v.verse_key}: ${v[metric]} ${unit}`}
                   className={
-                    v[metric] >= avg ? "text-waraq" : "text-khatulistiwa/60"
+                    v[metric] >= avg ? "text-gold-ink" : "text-accent/60"
                   }
                 >
                   {v[metric] >= avg ? "▰" : "▱"}

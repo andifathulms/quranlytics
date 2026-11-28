@@ -70,7 +70,7 @@ function NameCard({
           </div>
           <p className="mt-0.5 truncate text-sm text-muted">{name.meaning_en}</p>
         </div>
-        <ArabicText className="shrink-0 text-2xl text-waraq">
+        <ArabicText className="shrink-0 text-2xl text-gold-ink">
           {name.arabic}
         </ArabicText>
       </button>
@@ -84,7 +84,7 @@ function NameCard({
         {name.root && (
           <Link
             href={`/analyze/root?root=${encodeURIComponent(name.root)}`}
-            className="text-xs text-khatulistiwa hover:underline"
+            className="text-xs text-accent hover:underline"
             onClick={(e) => e.stopPropagation()}
           >
             root {name.root} →
@@ -132,7 +132,7 @@ function NameDetail({ id }: { id: string }) {
           {detail.root && (
             <Link
               href={`/analyze/root?root=${encodeURIComponent(detail.root)}`}
-              className="text-khatulistiwa hover:underline"
+              className="text-accent hover:underline"
             >
               Explore its root ({detail.root}) →
             </Link>
@@ -145,7 +145,7 @@ function NameDetail({ id }: { id: string }) {
             <Badge tone="blue">{detail.per_surah.length} surahs</Badge>
             <Link
               href={`/analyze/word?word=${encodeURIComponent(detail.lemma)}`}
-              className="text-xs text-khatulistiwa hover:underline"
+              className="text-xs text-accent hover:underline"
             >
               open in Word Frequency →
             </Link>

@@ -97,7 +97,7 @@ export function CooccurrenceSearch() {
             key={ex.label}
             type="button"
             onClick={() => tryExample(ex.w1, ex.w2)}
-            className="rounded-full border border-sand px-3 py-1 text-xs text-muted transition-colors hover:border-khatulistiwa hover:text-khatulistiwa"
+            className="rounded-full border border-border px-3 py-1 text-xs text-muted transition-colors hover:border-accent hover:text-accent"
           >
             <span dir="rtl" className="font-quran">
               {ex.w1} ∩ {ex.w2}

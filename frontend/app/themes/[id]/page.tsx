@@ -35,7 +35,7 @@ export default async function ThemeDetailPage({
   return (
     <div className="space-y-6">
       <nav className="text-sm text-muted">
-        <Link href="/themes" className="hover:text-khatulistiwa">
+        <Link href="/themes" className="hover:text-accent">
           ← All themes
         </Link>
       </nav>

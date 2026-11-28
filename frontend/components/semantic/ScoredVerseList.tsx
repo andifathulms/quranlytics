@@ -7,7 +7,7 @@ import type { ScoredVerse } from "@/lib/api/types";
 // Verse results with a semantic-similarity score badge.
 export function ScoredVerseList({ verses }: { verses: ScoredVerse[] }) {
   return (
-    <div className="divide-y divide-sand dark:divide-khatulistiwa/30">
+    <div className="divide-y divide-border">
       {verses.map((v) => {
         const en = v.translations.find((t) => t.language === "en");
         const id = v.translations.find((t) => t.language === "id");
@@ -16,7 +16,7 @@ export function ScoredVerseList({ verses }: { verses: ScoredVerse[] }) {
             <div className="flex items-center gap-2">
               <Link
                 href={`/${v.surah_number}`}
-                className="font-mono text-xs text-khatulistiwa hover:underline"
+                className="font-mono text-xs text-accent hover:underline"
               >
                 {v.verse_key}
               </Link>
@@ -30,12 +30,12 @@ export function ScoredVerseList({ verses }: { verses: ScoredVerse[] }) {
               </ArabicText>
             </div>
             {en && (
-              <p className="mt-2 text-sm text-lapis/90 dark:text-parchment/80">
+              <p className="mt-2 text-sm text-fg">
                 {en.text}
               </p>
             )}
             {id && (
-              <p className="text-sm text-lapis/60 dark:text-parchment/60">{id.text}</p>
+              <p className="text-sm text-muted">{id.text}</p>
             )}
           </article>
         );

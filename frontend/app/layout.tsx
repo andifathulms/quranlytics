@@ -31,7 +31,7 @@ export default function RootLayout({
             <Breadcrumbs />
             {children}
           </main>
-          <footer className="border-t border-sand py-6 text-center text-xs text-lapis/60 dark:border-khatulistiwa/40 dark:text-parchment/50">
+          <footer className="border-t border-border py-6 text-center text-xs text-muted">
             Quranic text rendered exactly as sourced · Read the Quran. Understand
             its patterns. Discover its miracles.
           </footer>

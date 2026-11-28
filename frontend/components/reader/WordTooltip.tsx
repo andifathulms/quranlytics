@@ -55,7 +55,7 @@ export function WordTooltip({
       </div>
       <button
         onClick={playWord}
-        className="mt-1 inline-flex items-center gap-1 rounded text-xs text-khatulistiwa hover:underline"
+        className="mt-1 inline-flex items-center gap-1 rounded text-xs text-accent hover:underline"
         title="Play this word"
       >
         🔊 Play word
@@ -94,7 +94,7 @@ export function WordTooltip({
       {/* Segment breakdown: prefixes / stem / suffixes with their grammar,
           from the corpus segment layer. Only shown once loaded. */}
       {word.segments && word.segments.length > 0 && (
-        <div className="mt-2 border-t border-sand pt-2 dark:border-khatulistiwa/30">
+        <div className="mt-2 border-t border-border pt-2">
           <div className="mb-1 text-xs font-semibold text-muted">Grammar</div>
           <ul className="space-y-1">
             {word.segments.map((seg) => (
@@ -132,7 +132,7 @@ export function WordTooltip({
         {nameLink && (
           <Link
             href={`/explore/names?name=${encodeURIComponent(nameLink.id)}`}
-            className="rounded border border-waraq px-2 py-1.5 text-center text-xs text-waraq hover:bg-surface-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
+            className="rounded border border-waraq px-2 py-1.5 text-center text-xs text-gold-ink hover:bg-surface-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
           >
             ✦ One of the 99 Names — {nameLink.label} →
           </Link>
@@ -140,7 +140,7 @@ export function WordTooltip({
         {prophetLink && (
           <Link
             href={`/explore/prophets?prophet=${encodeURIComponent(prophetLink.id)}`}
-            className="rounded border border-waraq px-2 py-1.5 text-center text-xs text-waraq hover:bg-surface-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
+            className="rounded border border-waraq px-2 py-1.5 text-center text-xs text-gold-ink hover:bg-surface-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
           >
             📖 Prophet {prophetLink.label} — all verses →
           </Link>

@@ -27,7 +27,9 @@ const config: Config = {
         muted: "var(--color-muted)",
         accent: "var(--color-accent)",
         gold: "var(--color-gold)",
+        "gold-ink": "var(--color-gold-ink)", // gold for text (AA contrast)
         positive: "var(--color-positive)",
+        "positive-ink": "var(--color-positive-ink)", // green for text (AA contrast)
         danger: "var(--color-danger)",
       },
       ringColor: {

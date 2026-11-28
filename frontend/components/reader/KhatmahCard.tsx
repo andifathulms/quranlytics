@@ -78,7 +78,7 @@ export function KhatmahCard({ progress }: { progress: ReadingProgress }) {
             <button
               key={d.days}
               onClick={() => start(d.days)}
-              className="rounded-lg border border-sand px-3 py-1.5 text-sm text-muted hover:text-fg"
+              className="rounded-lg border border-border px-3 py-1.5 text-sm text-muted hover:text-fg"
             >
               {d.label}
             </button>
@@ -106,7 +106,7 @@ export function KhatmahCard({ progress }: { progress: ReadingProgress }) {
           <span>
             Day {dayNo} of {plan.days}
           </span>
-          <button onClick={reset} className="hover:text-khatulistiwa">
+          <button onClick={reset} className="hover:text-accent">
             reset
           </button>
         </div>
@@ -123,7 +123,7 @@ export function KhatmahCard({ progress }: { progress: ReadingProgress }) {
 
       <p className="mt-2 text-sm text-muted">
         {done ? (
-          <span className="text-[#1e7e44] dark:text-emerald">
+          <span className="text-positive-ink">
             ✓ Khatmah complete — taqabbal Allāh! {read.toLocaleString()} ayahs.
           </span>
         ) : (
@@ -131,7 +131,7 @@ export function KhatmahCard({ progress }: { progress: ReadingProgress }) {
             {read.toLocaleString()} / {QURAN_AYAHS.toLocaleString()} ayahs (
             {pctRead}%).{" "}
             {onTrack ? (
-              <span className="text-[#1e7e44] dark:text-emerald">
+              <span className="text-positive-ink">
                 On track ✓
               </span>
             ) : (

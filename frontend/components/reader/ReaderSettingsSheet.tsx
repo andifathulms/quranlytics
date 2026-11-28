@@ -58,8 +58,8 @@ export function ReaderSettingsSheet() {
         aria-label="Reader display settings"
         className={`rounded-lg border px-3 py-1.5 text-sm transition-colors ${
           open
-            ? "border-waraq bg-waraq/15 text-waraq"
-            : "border-sand text-lapis/70 hover:text-lapis dark:text-parchment/70"
+            ? "border-waraq bg-waraq/15 text-gold-ink"
+            : "border-border text-muted hover:text-fg"
         }`}
       >
         ⚙︎ Display
@@ -80,7 +80,7 @@ export function ReaderSettingsSheet() {
                 onClick={decScale}
                 disabled={arabicScale <= SCALE_MIN}
                 aria-label="Decrease Arabic text size"
-                className="flex h-9 w-9 items-center justify-center rounded-lg border border-sand text-sm hover:bg-surface-2 disabled:opacity-40"
+                className="flex h-9 w-9 items-center justify-center rounded-lg border border-border text-sm hover:bg-surface-2 disabled:opacity-40"
               >
                 A−
               </button>
@@ -91,7 +91,7 @@ export function ReaderSettingsSheet() {
                 onClick={incScale}
                 disabled={arabicScale >= SCALE_MAX}
                 aria-label="Increase Arabic text size"
-                className="flex h-9 w-9 items-center justify-center rounded-lg border border-sand text-lg hover:bg-surface-2 disabled:opacity-40"
+                className="flex h-9 w-9 items-center justify-center rounded-lg border border-border text-lg hover:bg-surface-2 disabled:opacity-40"
               >
                 A+
               </button>
@@ -110,8 +110,8 @@ export function ReaderSettingsSheet() {
                   aria-pressed={translations === o.value}
                   className={`flex-1 rounded-lg border px-1 py-1.5 text-xs transition-colors ${
                     translations === o.value
-                      ? "border-waraq bg-waraq/15 text-waraq"
-                      : "border-sand text-muted hover:bg-surface-2"
+                      ? "border-waraq bg-waraq/15 text-gold-ink"
+                      : "border-border text-muted hover:bg-surface-2"
                   }`}
                 >
                   {o.label}
@@ -135,8 +135,8 @@ export function ReaderSettingsSheet() {
                   aria-pressed={playbackRate === s}
                   className={`flex-1 rounded-lg border px-1 py-1.5 text-xs tabular-nums transition-colors ${
                     playbackRate === s
-                      ? "border-waraq bg-waraq/15 text-waraq"
-                      : "border-sand text-muted hover:bg-surface-2"
+                      ? "border-waraq bg-waraq/15 text-gold-ink"
+                      : "border-border text-muted hover:bg-surface-2"
                   }`}
                 >
                   {s}×

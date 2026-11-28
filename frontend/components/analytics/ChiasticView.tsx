@@ -35,7 +35,7 @@ function Level({
     <div style={{ paddingInlineStart: `${indent}rem` }}>
       <div
         className={`rounded-lg border bg-surface p-3 ${
-          pivot ? "border-waraq bg-waraq/10" : "border-sand"
+          pivot ? "border-waraq bg-waraq/10" : "border-border"
         }`}
         style={pivot ? undefined : { borderInlineStartWidth: 4, borderInlineStartColor: color }}
       >
@@ -48,7 +48,7 @@ function Level({
           </span>
           <Link
             href={`/${surah}#${level.verse_key.replace(":", "-")}`}
-            className="font-mono text-xs text-khatulistiwa hover:underline"
+            className="font-mono text-xs text-accent hover:underline"
           >
             {level.verse_key}
           </Link>
@@ -88,7 +88,7 @@ export function ChiasticView() {
 
   return (
     <div className="space-y-8">
-      <p className="rounded-lg bg-sand/30 p-3 text-xs text-muted dark:bg-lapis/30">
+      <p className="rounded-lg bg-surface-2 p-3 text-xs text-muted">
         Chiastic (ring) structures are scholarly <em>proposals</em>. Matching
         colours mark the mirrored pairs (A↔A′, B↔B′…) around the central pivot.
         The pairings are interpretive — examine them yourself.

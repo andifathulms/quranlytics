@@ -41,16 +41,16 @@ export function VoteButtons({
         onClick={() => cast(1)}
         disabled={!token || busy}
         aria-label="Upvote"
-        className={`${base} ${myVote === 1 ? "bg-emerald/20 text-emerald" : "text-lapis/50 hover:bg-sand/40 dark:text-parchment/50"} disabled:opacity-40`}
+        className={`${base} ${myVote === 1 ? "bg-emerald/20 text-positive-ink" : "text-muted hover:bg-surface-2"} disabled:opacity-40`}
       >
         ▲
       </button>
-      <span className="font-mono text-sm text-waraq">{score}</span>
+      <span className="font-mono text-sm text-gold-ink">{score}</span>
       <button
         onClick={() => cast(-1)}
         disabled={!token || busy}
         aria-label="Downvote"
-        className={`${base} ${myVote === -1 ? "bg-red-100 text-red-600" : "text-lapis/50 hover:bg-sand/40 dark:text-parchment/50"} disabled:opacity-40`}
+        className={`${base} ${myVote === -1 ? "bg-danger/15 text-danger" : "text-muted hover:bg-surface-2"} disabled:opacity-40`}
       >
         ▼
       </button>

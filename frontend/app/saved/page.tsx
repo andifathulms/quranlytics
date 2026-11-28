@@ -70,11 +70,11 @@ export default function SavedPage() {
             {bookmarkList.map((b) => (
               <span
                 key={b.id}
-                className="inline-flex items-center gap-1 rounded-lg border border-sand px-2 py-1 text-sm"
+                className="inline-flex items-center gap-1 rounded-lg border border-border px-2 py-1 text-sm"
               >
                 <Link
                   href={`/${b.verse_key.split(":")[0]}`}
-                  className="font-mono text-khatulistiwa hover:underline"
+                  className="font-mono text-accent hover:underline"
                 >
                   {b.verse_key}
                 </Link>
@@ -133,7 +133,7 @@ function NoteItem({
       <div className="flex items-center justify-between">
         <Link
           href={`/${note.verse_key.split(":")[0]}`}
-          className="font-mono text-xs text-khatulistiwa hover:underline"
+          className="font-mono text-xs text-accent hover:underline"
         >
           {note.verse_key}
         </Link>
@@ -161,7 +161,7 @@ function NoteItem({
             value={body}
             onChange={(e) => setBody(e.target.value)}
             rows={3}
-            className="w-full rounded border border-sand bg-surface px-2 py-1 text-sm focus:border-khatulistiwa focus:outline-none"
+            className="w-full rounded border border-border bg-surface px-2 py-1 text-sm focus:border-accent focus:outline-none"
           />
           <button
             disabled={busy || !body.trim()}

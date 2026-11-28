@@ -95,7 +95,7 @@ export function Header() {
   const pathname = usePathname();
 
   return (
-    <header className="border-b border-sand bg-lapis text-parchment dark:border-khatulistiwa/40">
+    <header className="border-b border-border bg-lapis text-parchment">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3">
         <Link
           href="/"

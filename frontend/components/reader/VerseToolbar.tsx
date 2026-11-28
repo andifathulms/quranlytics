@@ -22,7 +22,7 @@ export function VerseToolbar({ verse }: { verse: Verse }) {
   const isPlaying = audio.currentId === verse.id && audio.playing;
 
   const btn =
-    "rounded px-2 py-1 text-xs text-lapis/60 hover:bg-waraq/20 hover:text-lapis dark:text-parchment/60 dark:hover:text-parchment";
+    "rounded px-2 py-1 text-xs text-muted hover:bg-waraq/20 hover:text-fg";
 
   return (
     <div className="mt-3">
@@ -123,16 +123,16 @@ function RelatedPanel({ verseId }: { verseId: number }) {
   }, [verseId]);
 
   return (
-    <div className="mt-2 rounded-lg border border-sand bg-white/70 p-4 dark:bg-lapis/40">
-      <div className="mb-2 text-xs font-semibold uppercase tracking-wide text-lapis/50 dark:text-parchment/50">
+    <div className="mt-2 rounded-lg border border-border bg-surface p-4">
+      <div className="mb-2 text-xs font-semibold uppercase tracking-wide text-muted">
         Semantically related verses
       </div>
-      {error && <p className="text-sm text-red-600">{error}</p>}
+      {error && <p className="text-sm text-danger">{error}</p>}
       {!verses && !error && (
-        <p className="text-sm text-lapis/50 dark:text-parchment/50">Loading…</p>
+        <p className="text-sm text-muted">Loading…</p>
       )}
       {verses && verses.length === 0 && (
-        <p className="text-sm text-lapis/50 dark:text-parchment/50">
+        <p className="text-sm text-muted">
           No related verses (embeddings may not be built yet).
         </p>
       )}
@@ -158,13 +158,13 @@ function NoteEditor({
   const [busy, setBusy] = useState(false);
 
   return (
-    <div className="mt-2 rounded-lg border border-sand bg-white/70 p-3 dark:bg-lapis/40">
+    <div className="mt-2 rounded-lg border border-border bg-surface p-3">
       <textarea
         value={body}
         onChange={(e) => setBody(e.target.value)}
         rows={3}
         placeholder="Your note on this verse…"
-        className="w-full rounded border border-sand bg-white px-2 py-1 text-sm text-lapis focus:border-khatulistiwa focus:outline-none"
+        className="w-full rounded border border-border bg-surface px-2 py-1 text-sm text-fg focus:border-accent focus:outline-none"
       />
       <div className="mt-2 flex gap-2 text-xs">
         <button
@@ -188,12 +188,12 @@ function NoteEditor({
               setBusy(false);
               onClose();
             }}
-            className="rounded border border-red-300 px-3 py-1 text-red-600"
+            className="rounded border border-danger/40 px-3 py-1 text-danger"
           >
             Delete
           </button>
         )}
-        <button onClick={onClose} className="px-2 py-1 text-lapis/50">
+        <button onClick={onClose} className="px-2 py-1 text-muted">
           Cancel
         </button>
       </div>
@@ -227,9 +227,9 @@ function TafsirPanel({ verseKey }: { verseKey: string }) {
   }, [verseKey, lang]);
 
   return (
-    <div className="mt-2 rounded-lg border border-sand bg-white/70 p-4 dark:bg-lapis/40">
+    <div className="mt-2 rounded-lg border border-border bg-surface p-4">
       <div className="mb-2 flex items-center justify-between">
-        <span className="text-xs font-semibold uppercase tracking-wide text-lapis/50 dark:text-parchment/50">
+        <span className="text-xs font-semibold uppercase tracking-wide text-muted">
           {tafsir?.resource_name ?? "Tafsir"}
         </span>
         <div className="flex gap-1 text-xs">
@@ -240,7 +240,7 @@ function TafsirPanel({ verseKey }: { verseKey: string }) {
               className={`rounded px-2 py-0.5 ${
                 lang === l
                   ? "bg-khatulistiwa text-parchment"
-                  : "border border-sand text-lapis/60 dark:text-parchment/60"
+                  : "border border-border text-muted"
               }`}
             >
               {l === "en" ? "Ibn Kathir" : "Kemenag"}
@@ -248,11 +248,11 @@ function TafsirPanel({ verseKey }: { verseKey: string }) {
           ))}
         </div>
       </div>
-      {loading && <p className="text-sm text-lapis/50">Loading tafsir…</p>}
-      {error && <p className="text-sm text-red-600">{error}</p>}
+      {loading && <p className="text-sm text-muted">Loading tafsir…</p>}
+      {error && <p className="text-sm text-danger">{error}</p>}
       {tafsir && (
         <div
-          className="tafsir-body max-h-96 overflow-y-auto whitespace-pre-line text-sm leading-relaxed text-lapis/90 dark:text-parchment/80"
+          className="tafsir-body max-h-96 overflow-y-auto whitespace-pre-line text-sm leading-relaxed text-fg"
           dangerouslySetInnerHTML={{ __html: tafsir.text }}
         />
       )}

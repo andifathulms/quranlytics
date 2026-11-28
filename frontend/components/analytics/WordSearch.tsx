@@ -114,7 +114,7 @@ export function WordSearch({ initialWord = "" }: { initialWord?: string }) {
                         <td className="px-3 py-1.5">
                           {p.surah_id}. {p.surah_name}
                         </td>
-                        <td className="px-3 py-1.5 text-right font-mono text-gold">
+                        <td className="px-3 py-1.5 text-right font-mono text-gold-ink">
                           {p.count}
                         </td>
                       </tr>

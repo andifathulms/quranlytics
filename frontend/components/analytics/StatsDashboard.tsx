@@ -205,7 +205,7 @@ export function StatsDashboard({ rows }: { rows: SurahStatRow[] }) {
                 <td className="px-3 py-1.5">
                   <Link
                     href={`/${r.surah_id}`}
-                    className="hover:text-khatulistiwa hover:underline"
+                    className="hover:text-accent hover:underline"
                   >
                     {r.surah_id}. {r.surah_name}
                   </Link>
@@ -213,7 +213,7 @@ export function StatsDashboard({ rows }: { rows: SurahStatRow[] }) {
                 <td className="px-3 py-1.5 text-muted">
                   {r.revelation_type}
                 </td>
-                <td className="px-3 py-1.5 text-right font-mono text-gold">
+                <td className="px-3 py-1.5 text-right font-mono text-gold-ink">
                   {r[metric].toLocaleString()}
                 </td>
               </tr>

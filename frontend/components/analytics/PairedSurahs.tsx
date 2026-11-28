@@ -53,9 +53,9 @@ function CompareRow({
   return (
     <div className="text-xs">
       <div className="mb-1 flex justify-between text-muted">
-        <span className="font-mono text-waraq">{a.toLocaleString()}</span>
+        <span className="font-mono text-gold-ink">{a.toLocaleString()}</span>
         <span className="uppercase tracking-wide">{label}</span>
-        <span className="font-mono text-khatulistiwa dark:text-[#5b8fb0]">
+        <span className="font-mono text-accent">
           {b.toLocaleString()}
         </span>
       </div>
@@ -68,7 +68,7 @@ function CompareRow({
         </div>
         <div className="flex flex-1 justify-start">
           <div
-            className="h-2 rounded-r bg-khatulistiwa dark:bg-[#5b8fb0]"
+            className="h-2 rounded-r bg-accent"
             style={{ width: `${(b / max) * 100}%` }}
           />
         </div>
@@ -89,20 +89,20 @@ function SurahCard({ s }: { s: SurahBrief }) {
             {s.revelation_type}
           </Badge>
         </div>
-        <ArabicText className="text-2xl text-khatulistiwa">{s.name_arabic}</ArabicText>
+        <ArabicText className="text-2xl text-accent">{s.name_arabic}</ArabicText>
       </div>
       <dl className="mt-3 grid grid-cols-3 gap-2 text-center font-mono text-sm">
         <div>
-          <dt className="text-xs text-lapis/50 dark:text-parchment/50">verses</dt>
-          <dd className="text-waraq">{s.verse_count}</dd>
+          <dt className="text-xs text-muted">verses</dt>
+          <dd className="text-gold-ink">{s.verse_count}</dd>
         </div>
         <div>
-          <dt className="text-xs text-lapis/50 dark:text-parchment/50">words</dt>
-          <dd className="text-waraq">{s.word_count ?? "–"}</dd>
+          <dt className="text-xs text-muted">words</dt>
+          <dd className="text-gold-ink">{s.word_count ?? "–"}</dd>
         </div>
         <div>
-          <dt className="text-xs text-lapis/50 dark:text-parchment/50">letters</dt>
-          <dd className="text-waraq">{s.letter_count ?? "–"}</dd>
+          <dt className="text-xs text-muted">letters</dt>
+          <dd className="text-gold-ink">{s.letter_count ?? "–"}</dd>
         </div>
       </dl>
       <VersePeek label="First verse" verse={s.first_verse} />
@@ -156,8 +156,8 @@ export function PairedSurahs({
               aria-pressed={on}
               className={`rounded-full border px-3 py-1 text-xs transition-colors ${
                 on
-                  ? "border-waraq bg-waraq/15 text-waraq"
-                  : "border-sand text-muted hover:border-khatulistiwa hover:text-khatulistiwa"
+                  ? "border-waraq bg-waraq/15 text-gold-ink"
+                  : "border-border text-muted hover:border-accent hover:text-accent"
               }`}
             >
               {p.a}·{p.b} {p.label}
@@ -167,7 +167,7 @@ export function PairedSurahs({
       </div>
 
       {loading || !pair?.available ? (
-        <p className="text-lapis/50 dark:text-parchment/50">Loading…</p>
+        <p className="text-muted">Loading…</p>
       ) : (
         <>
           <div className="flex flex-wrap gap-2 text-sm">
@@ -180,10 +180,10 @@ export function PairedSurahs({
           </div>
           <div className="space-y-2 rounded-lg border border-border bg-surface-2 p-4">
             <div className="flex justify-between text-xs font-semibold">
-              <span className="text-waraq">
+              <span className="text-gold-ink">
                 {pair.a.surah_id}. {pair.a.name}
               </span>
-              <span className="text-khatulistiwa dark:text-[#5b8fb0]">
+              <span className="text-accent">
                 {pair.b.surah_id}. {pair.b.name}
               </span>
             </div>

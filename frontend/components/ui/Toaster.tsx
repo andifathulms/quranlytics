@@ -5,7 +5,7 @@ import { useToast } from "@/lib/toast/ToastContext";
 import type { ToastTone } from "@/lib/toast/ToastContext";
 
 const toneStyles: Record<ToastTone, string> = {
-  success: "border-positive/40 bg-positive/15 text-[#1e7e44] dark:text-positive",
+  success: "border-positive/40 bg-positive/15 text-positive-ink",
   error: "border-danger/40 bg-danger/15 text-danger",
   info: "border-border bg-surface text-fg",
 };

@@ -26,15 +26,15 @@ export function SpanReader({
   return (
     <ReaderAudioProvider verses={verses}>
       <div ref={fs.ref} className="reader-immersive">
-      <div className="mb-4 flex flex-wrap items-center gap-2 border-b border-sand pb-3 dark:border-khatulistiwa/30">
+      <div className="mb-4 flex flex-wrap items-center gap-2 border-b border-border pb-3">
         <AudioControls label={label} />
         <button
           onClick={toggleReading}
           aria-pressed={reading}
           className={`rounded-lg border px-3 py-1.5 text-sm transition-colors ${
             reading
-              ? "border-waraq bg-waraq/15 text-waraq"
-              : "border-sand text-lapis/70 hover:text-lapis dark:text-parchment/70"
+              ? "border-waraq bg-waraq/15 text-gold-ink"
+              : "border-border text-muted hover:text-fg"
           }`}
         >
           📖 Reading mode {reading ? "on" : "off"}
@@ -46,8 +46,8 @@ export function SpanReader({
             aria-pressed={fs.active}
             className={`rounded-lg border px-3 py-1.5 text-sm transition-colors ${
               fs.active
-                ? "border-waraq bg-waraq/15 text-waraq"
-                : "border-sand text-lapis/70 hover:text-lapis dark:text-parchment/70"
+                ? "border-waraq bg-waraq/15 text-gold-ink"
+                : "border-border text-muted hover:text-fg"
             }`}
             title="Distraction-free reading"
           >
@@ -77,7 +77,7 @@ function AudioControls({ label }: { label: string }) {
     <div className="flex items-center gap-2">
       <button
         onClick={() => (active ? pause() : playSurah())}
-        className="rounded-lg border border-khatulistiwa px-3 py-1.5 text-sm text-khatulistiwa hover:bg-sand/40"
+        className="rounded-lg border border-accent px-3 py-1.5 text-sm text-accent hover:bg-surface-2"
         title={active ? "Pause recitation" : `Play the whole ${label}`}
       >
         {active ? "❚❚ Pause" : `▶ Play ${label}`}
@@ -86,7 +86,7 @@ function AudioControls({ label }: { label: string }) {
         value={reciterId}
         onChange={(e) => setReciterId(e.target.value)}
         aria-label="Reciter"
-        className="rounded-lg border border-sand bg-surface px-2 py-1.5 text-xs text-fg focus:border-khatulistiwa focus:outline-none"
+        className="rounded-lg border border-border bg-surface px-2 py-1.5 text-xs text-fg focus:border-accent focus:outline-none"
       >
         {RECITERS.map((r) => (
           <option key={r.id} value={r.id}>

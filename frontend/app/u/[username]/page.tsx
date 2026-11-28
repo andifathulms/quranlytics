@@ -29,10 +29,10 @@ export default function PublicProfilePage() {
   }, [ready, token, username]);
 
   if (notFound) {
-    return <p className="text-lapis/60 dark:text-parchment/60">User not found.</p>;
+    return <p className="text-muted">User not found.</p>;
   }
   if (!profile) {
-    return <p className="text-lapis/50 dark:text-parchment/50">Loading…</p>;
+    return <p className="text-muted">Loading…</p>;
   }
 
   return (
@@ -54,7 +54,7 @@ export default function PublicProfilePage() {
       </header>
 
       {profile.discoveries.length === 0 ? (
-        <p className="text-lapis/50 dark:text-parchment/50">
+        <p className="text-muted">
           No public discoveries yet.
         </p>
       ) : (

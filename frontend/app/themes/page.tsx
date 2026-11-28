@@ -62,7 +62,7 @@ export default async function ThemesPage() {
                 {/* relative size bar */}
                 <div className="mt-2 h-1 w-full overflow-hidden rounded-full bg-surface-2">
                   <div
-                    className="h-full rounded-full bg-khatulistiwa dark:bg-[#5b8fb0]"
+                    className="h-full rounded-full bg-accent"
                     style={{ width: `${(t.size / maxSize) * 100}%` }}
                   />
                 </div>

@@ -33,7 +33,7 @@ export function ShareDiscoveryButton({
     <Link
       href={href}
       title={user ? "Share this as a discovery" : "Sign in to share"}
-      className={`inline-flex items-center gap-1 rounded-lg border border-khatulistiwa px-3 py-1.5 text-xs text-khatulistiwa hover:bg-sand/40 ${className}`}
+      className={`inline-flex items-center gap-1 rounded-lg border border-accent px-3 py-1.5 text-xs text-accent hover:bg-surface-2 ${className}`}
     >
       ✦ Share as discovery
     </Link>

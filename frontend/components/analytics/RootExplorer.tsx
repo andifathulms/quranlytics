@@ -76,7 +76,7 @@ export function RootExplorer({ initialRoot = "" }: { initialRoot?: string }) {
         <div className="space-y-4">
           <div>
             <div className="flex flex-wrap items-center gap-3">
-              <ArabicText className="text-3xl text-khatulistiwa">
+              <ArabicText className="text-3xl text-accent">
                 {tree.root}
               </ArabicText>
               {tree.root_transliteration && (
@@ -95,7 +95,7 @@ export function RootExplorer({ initialRoot = "" }: { initialRoot?: string }) {
               )}
             </div>
             {tree.meaning && (
-              <div className="mt-2 rounded-lg border border-sand bg-surface-2 px-4 py-3 dark:border-khatulistiwa/30">
+              <div className="mt-2 rounded-lg border border-border bg-surface-2 px-4 py-3">
                 <p className="text-sm leading-relaxed text-fg">{tree.meaning}</p>
                 <p className="mt-1 text-xs text-muted">
                   Lexical sense — Lane&apos;s Lexicon (public domain)
@@ -133,7 +133,7 @@ export function RootExplorer({ initialRoot = "" }: { initialRoot?: string }) {
                       <Link
                         key={key}
                         href={`/${key.split(":")[0]}?hl=${encodeURIComponent(d.lemma)}#${key.replace(":", "-")}`}
-                        className="text-khatulistiwa hover:underline"
+                        className="text-accent hover:underline"
                       >
                         {key}
                       </Link>

@@ -56,8 +56,8 @@ export function ClaimsExplorer({
             onClick={() => setCat(c)}
             className={`rounded-full border px-3 py-1 transition-colors ${
               cat === c
-                ? "border-waraq bg-waraq/15 text-waraq"
-                : "border-sand text-muted hover:text-fg"
+                ? "border-waraq bg-waraq/15 text-gold-ink"
+                : "border-border text-muted hover:text-fg"
             }`}
           >
             {c}
@@ -116,14 +116,14 @@ function ClaimCard({
         ))}
       </div>
 
-      <p className="mt-3 border-l-2 border-sand pl-3 text-sm text-lapis/80 dark:text-parchment/70">
+      <p className="mt-3 border-l-2 border-border pl-3 text-sm text-fg">
         {claim.note_en}
       </p>
 
       <div className="mt-3 flex items-center gap-3">
         <button
           onClick={onToggle}
-          className="text-xs text-khatulistiwa hover:underline"
+          className="text-xs text-accent hover:underline"
         >
           {open ? "Hide verses" : "Show the verses →"}
         </button>
@@ -178,7 +178,7 @@ function ClaimVerses({ id }: { id: string }) {
       {detail.terms.map((t) => (
         <div key={t.lemma} className="space-y-2">
           <div className="flex flex-wrap items-center gap-2">
-            <ArabicText className="text-xl text-waraq">{t.lemma}</ArabicText>
+            <ArabicText className="text-xl text-gold-ink">{t.lemma}</ArabicText>
             <span className="text-sm text-muted">{t.label}</span>
             <Badge tone="emerald">{t.count} occurrences</Badge>
           </div>

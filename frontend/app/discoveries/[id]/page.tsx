@@ -50,18 +50,18 @@ export default function DiscoveryDetailPage() {
   }
 
   if (notFound) {
-    return <p className="text-lapis/60 dark:text-parchment/60">Discovery not found.</p>;
+    return <p className="text-muted">Discovery not found.</p>;
   }
   if (!discovery) {
-    return <p className="text-lapis/50 dark:text-parchment/50">Loading…</p>;
+    return <p className="text-muted">Loading…</p>;
   }
 
   const isOwner = user?.username === discovery.author_username;
 
   return (
     <div className="mx-auto max-w-2xl space-y-5">
-      <nav className="text-sm text-lapis/60 dark:text-parchment/60">
-        <Link href="/discoveries" className="hover:text-khatulistiwa">
+      <nav className="text-sm text-muted">
+        <Link href="/discoveries" className="hover:text-accent">
           ← All discoveries
         </Link>
       </nav>
@@ -80,20 +80,20 @@ export default function DiscoveryDetailPage() {
       <div className="flex flex-wrap gap-2 text-sm print:hidden">
         <button
           onClick={downloadPng}
-          className="rounded-lg border border-khatulistiwa px-3 py-1.5 text-khatulistiwa hover:bg-sand/40"
+          className="rounded-lg border border-accent px-3 py-1.5 text-accent hover:bg-surface-2"
         >
           ⬇ Download PNG
         </button>
         <button
           onClick={() => window.print()}
-          className="rounded-lg border border-khatulistiwa px-3 py-1.5 text-khatulistiwa hover:bg-sand/40"
+          className="rounded-lg border border-accent px-3 py-1.5 text-accent hover:bg-surface-2"
         >
           🖨 Print / PDF
         </button>
         {isOwner && (
           <button
             onClick={remove}
-            className="rounded-lg border border-red-300 px-3 py-1.5 text-red-600 hover:bg-red-50"
+            className="rounded-lg border border-danger/40 px-3 py-1.5 text-danger hover:bg-red-50"
           >
             Delete
           </button>

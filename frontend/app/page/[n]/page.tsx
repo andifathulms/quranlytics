@@ -31,17 +31,17 @@ export default async function MushafPage({ params }: { params: { n: string } }) 
   return (
     <div>
       <nav className="mb-4 flex items-center gap-4 text-sm text-muted">
-        <Link href="/page" className="hover:text-khatulistiwa">
+        <Link href="/page" className="hover:text-accent">
           ← All pages
         </Link>
         <div className="flex gap-3">
           {n > 1 && (
-            <Link href={`/page/${n - 1}`} className="hover:text-khatulistiwa">
+            <Link href={`/page/${n - 1}`} className="hover:text-accent">
               ‹ Page {n - 1}
             </Link>
           )}
           {n < 604 && (
-            <Link href={`/page/${n + 1}`} className="hover:text-khatulistiwa">
+            <Link href={`/page/${n + 1}`} className="hover:text-accent">
               Page {n + 1} ›
             </Link>
           )}

@@ -67,7 +67,7 @@ function ProphetCard({
           </div>
           <p className="mt-0.5 truncate text-sm text-muted">{prophet.blurb_en}</p>
         </div>
-        <ArabicText className="shrink-0 text-2xl text-waraq">
+        <ArabicText className="shrink-0 text-2xl text-gold-ink">
           {prophet.arabic}
         </ArabicText>
       </button>
@@ -156,7 +156,7 @@ function ProphetDetailView({ id }: { id: string }) {
           {detail.references.map((r) => (
             <div key={r.label_en} className="space-y-2">
               <div className="flex flex-wrap items-center gap-2">
-                <ArabicText className="text-xl text-waraq">{r.arabic}</ArabicText>
+                <ArabicText className="text-xl text-gold-ink">{r.arabic}</ArabicText>
                 <span className="text-sm text-fg">{r.label_en}</span>
                 <Badge tone="emerald">{r.count} verses</Badge>
               </div>
@@ -183,8 +183,8 @@ function TabButton({
       onClick={onClick}
       className={`-mb-px border-b-2 px-3 py-2 text-sm transition-colors ${
         active
-          ? "border-waraq text-waraq"
-          : "border-transparent text-lapis/60 hover:text-lapis dark:text-parchment/60 dark:hover:text-parchment"
+          ? "border-waraq text-gold-ink"
+          : "border-transparent text-muted hover:text-fg"
       }`}
     >
       {children}

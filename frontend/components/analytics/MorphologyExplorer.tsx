@@ -93,7 +93,7 @@ export function MorphologyExplorer({ surahs }: { surahs: Surah[] }) {
         <select
           value={surah}
           onChange={(e) => setSurah(Number(e.target.value))}
-          className="rounded-lg border border-sand bg-white px-3 py-1.5 text-lapis focus:border-khatulistiwa focus:outline-none dark:bg-transparent dark:text-parchment"
+          className="rounded-lg border border-border bg-surface px-3 py-1.5 text-fg focus:border-accent focus:outline-none"
         >
           <option value={0}>Whole Quran</option>
           {surahs.map((s) => (

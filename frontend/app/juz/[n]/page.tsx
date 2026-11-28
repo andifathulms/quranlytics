@@ -31,7 +31,7 @@ export default async function JuzPage({ params }: { params: { n: string } }) {
   return (
     <div>
       <nav className="mb-4 text-sm text-muted">
-        <Link href="/juz" className="hover:text-khatulistiwa">
+        <Link href="/juz" className="hover:text-accent">
           ← All ajzāʾ
         </Link>
       </nav>
