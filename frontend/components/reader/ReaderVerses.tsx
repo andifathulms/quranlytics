@@ -3,6 +3,7 @@
 import {
   Fragment,
   type FormEvent,
+  type ReactNode,
   useEffect,
   useMemo,
   useRef,
@@ -11,20 +12,18 @@ import {
 
 import { ArabicText } from "@/components/ui/ArabicText";
 import { api } from "@/lib/api/client";
-import type { SurahTajwid, TajwidSegment, Verse } from "@/lib/api/types";
+import type { SurahTajwid, TajwidSegment, Verse, Word } from "@/lib/api/types";
 import { useAuth } from "@/lib/auth/AuthContext";
-import { RECITERS } from "@/lib/audio";
 import { useFullscreen } from "@/lib/hooks/useFullscreen";
 import { usePersistentToggle } from "@/lib/hooks/usePersistentToggle";
+import { useReaderSettings } from "@/lib/reader/ReaderSettings";
 import { useTheme } from "@/lib/theme/ThemeContext";
 import { useToast } from "@/lib/toast/ToastContext";
 
 import { ReaderAudioProvider, useReaderAudio } from "./ReaderAudio";
-import { ReaderSettingsSheet } from "./ReaderSettingsSheet";
+import { ReaderBar, type ReaderMode } from "./ReaderBar";
 import { READING_MODE_KEY, ReadingFlow } from "./ReadingFlow";
 import { VerseRow } from "./VerseRow";
-
-const STORAGE_KEY = "quranlytics:tajwid";
 
 // Scroll a verse anchor (id="{surah}-{ayah}") into view and flash it briefly.
 // Returns false when the anchor isn't present (e.g. out-of-range verse).
@@ -40,22 +39,30 @@ function flashScrollTo(id: string): boolean {
   return true;
 }
 
-// Wraps the surah's verses with the recitation player and an optional tajwīd
-// colour-coding layer.
+// The surah reader: one sticky bar (mode, play, display settings) over either
+// the continuous muṣḥaf flow (Read) or verse-by-verse rows (Study/Memorize).
 export function ReaderVerses({
   surahId,
   verses,
+  title,
 }: {
   surahId: number;
   verses: Verse[];
+  title?: ReactNode;
 }) {
-  const [on, setOn] = useState(false);
   const [data, setData] = useState<SurahTajwid | null>(null);
   const [loading, setLoading] = useState(false);
   const [memorize, setMemorize] = useState(false);
   const [hideText, setHideText] = useState(false);
-  const [reading, toggleReading] = usePersistentToggle(READING_MODE_KEY);
+  const [reading, , setReading] = usePersistentToggle(READING_MODE_KEY);
   const fs = useFullscreen();
+  const { tajwid: on, wordByWord, studyTranslations } = useReaderSettings();
+
+  const mode: ReaderMode = memorize ? "memorize" : reading ? "read" : "study";
+  function setMode(m: ReaderMode) {
+    setMemorize(m === "memorize");
+    setReading(m === "read");
+  }
 
   const maxAyah = verses.length
     ? Math.max(...verses.map((v) => v.number))
@@ -104,7 +111,7 @@ export function ReaderVerses({
     return () => window.clearTimeout(t);
   }, []);
 
-  // This surah's reading progress (for the header), and a one-time nudge when
+  // This surah's reading progress (for the bar), and a one-time nudge when
   // the daily goal is reached while reading.
   const { progress } = useAuth();
   const { toast } = useToast();
@@ -124,30 +131,41 @@ export function ReaderVerses({
     prevGoalMet.current = goalMet;
   }, [goalMet, hasProgress, toast]);
 
+  // Tajwīd colouring applies to the verse-by-verse view only.
+  const wantTajwid = on && mode === "study";
   useEffect(() => {
-    setOn(
-      typeof window !== "undefined" &&
-        window.localStorage.getItem(STORAGE_KEY) === "1",
-    );
-  }, []);
-
-  useEffect(() => {
-    if (!on || data || loading) return;
+    if (!wantTajwid || data || loading) return;
     setLoading(true);
     api
       .surahTajwid(surahId)
       .then((res) => setData(res.data))
       .catch(() => setData(null))
       .finally(() => setLoading(false));
-  }, [on, data, loading, surahId]);
+  }, [wantTajwid, data, loading, surahId]);
 
-  function toggle() {
-    const next = !on;
-    setOn(next);
-    if (typeof window !== "undefined") {
-      window.localStorage.setItem(STORAGE_KEY, next ? "1" : "0");
-    }
-  }
+  // Word-by-word glosses and ḥifẓ word masking need every verse's words; fetch
+  // them for the whole surah in one request, only when one of those is on.
+  const showGloss = mode === "study" && wordByWord && !wantTajwid;
+  const needWords = mode === "memorize" || showGloss;
+  const [wordsById, setWordsById] = useState<Record<number, Word[]> | null>(null);
+  useEffect(() => {
+    if (!needWords || wordsById) return;
+    let alive = true;
+    api
+      .getSurahVerses(surahId, "mushaf", { words: true })
+      .then((res) => {
+        if (!alive) return;
+        const map: Record<number, Word[]> = {};
+        for (const v of res.data) map[v.id] = v.words ?? [];
+        setWordsById(map);
+      })
+      .catch(() => {
+        // Fall back to per-verse loading on hover.
+      });
+    return () => {
+      alive = false;
+    };
+  }, [needWords, wordsById, surahId]);
 
   const segmentsByKey = useMemo(() => {
     const map: Record<string, TajwidSegment[]> = {};
@@ -163,102 +181,56 @@ export function ReaderVerses({
     return map;
   }, [data, night]);
 
-  const active = on && Boolean(data);
+  const active = wantTajwid && Boolean(data);
 
   // Translator credit, shown once above the verse list instead of on every verse.
   const attribution = (verses[0]?.translations ?? [])
+    .filter(
+      (t) =>
+        studyTranslations === "both" ||
+        (studyTranslations !== "off" && t.language === studyTranslations),
+    )
     .map((t) => `${t.language === "id" ? "Indonesian" : "English"}: ${t.translator}`)
     .join(" · ");
+
+  const barTitle = (
+    <span className="flex items-baseline gap-2">
+      {title}
+      {furthest > 0 && (
+        <span className={`text-xs ${surahCompleted ? "text-positive-ink" : "text-muted"}`}>
+          {surahCompleted ? "✓ Completed" : `Ayah ${furthest} of ${total}`}
+        </span>
+      )}
+    </span>
+  );
 
   return (
     <ReaderAudioProvider verses={verses}>
       <div ref={fs.ref} className="reader-immersive">
-      {progress && furthest > 0 && (
-        <div className="mb-4 flex items-center gap-3 text-sm">
-          <span className={surahCompleted ? "text-positive-ink" : "text-muted"}>
-            {surahCompleted ? "✓ Completed" : `Ayah ${furthest} of ${total}`}
-          </span>
-          <div className="h-1.5 w-full max-w-xs overflow-hidden rounded-full bg-surface-2">
-            <div
-              className={`h-full rounded-full ${surahCompleted ? "bg-emerald" : "bg-waraq"}`}
-              style={{ width: `${surahPct}%` }}
-            />
-          </div>
-        </div>
-      )}
-
-      <div className="mb-4 flex flex-wrap items-center gap-3 border-b border-border pb-3">
-        <AudioControls />
-        <span className="mx-1 hidden h-4 w-px bg-border sm:inline-block" />
-        <button
-          onClick={toggleReading}
-          aria-pressed={reading}
-          className={`rounded-lg border px-3 py-1.5 text-sm transition-colors ${
-            reading
-              ? "border-waraq bg-waraq/15 text-gold-ink"
-              : "border-border text-muted hover:text-fg"
-          }`}
-        >
-          📖 Reading mode {reading ? "on" : "off"}
-        </button>
-        <ReaderSettingsSheet />
-        {fs.supported && (
-          <button
-            onClick={fs.toggle}
-            aria-pressed={fs.active}
-            className={`rounded-lg border px-3 py-1.5 text-sm transition-colors ${
-              fs.active
-                ? "border-waraq bg-waraq/15 text-gold-ink"
-                : "border-border text-muted hover:text-fg"
-            }`}
-            title="Distraction-free reading"
-          >
-            ⤢ {fs.active ? "Exit" : "Immersive"}
-          </button>
-        )}
-        {!reading && (
-          <>
-            <button
-              onClick={toggle}
-              aria-pressed={on}
-              className={`rounded-lg border px-3 py-1.5 text-sm transition-colors ${
-                on
-                  ? "border-waraq bg-waraq/15 text-gold-ink"
-                  : "border-border text-muted hover:text-fg"
-              }`}
-            >
-              🎨 Tajwīd colours {on ? "on" : "off"}
-            </button>
-            <button
-              onClick={() => setMemorize((m) => !m)}
-              aria-pressed={memorize}
-              className={`rounded-lg border px-3 py-1.5 text-sm transition-colors ${
-                memorize
-                  ? "border-waraq bg-waraq/15 text-gold-ink"
-                  : "border-border text-muted hover:text-fg"
-              }`}
-            >
-              🧠 Memorize {memorize ? "on" : "off"}
-            </button>
-          </>
-        )}
-        {on && loading && (
-          <span className="text-xs text-muted">Loading colours…</span>
-        )}
-        <span className="mx-1 ml-auto hidden h-4 w-px bg-border sm:inline-block" />
+      <ReaderBar
+        title={barTitle}
+        mode={mode}
+        onModeChange={setMode}
+        progressPct={surahPct}
+        tajwidAvailable
+        fullscreen={fs}
+      >
         <VerseRangeFilter
           surahId={surahId}
           maxAyah={maxAyah}
           range={range}
           onApply={setRange}
         />
-      </div>
+      </ReaderBar>
 
-      {!reading && memorize && (
+      {mode === "memorize" && (
         <HifzControls hideText={hideText} setHideText={setHideText} />
       )}
 
-      {!reading && active && (
+      {wantTajwid && loading && (
+        <p className="mb-3 text-xs text-muted">Loading tajwīd colours…</p>
+      )}
+      {active && (
         <div className="mb-4 space-y-2">
           <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs">
             {data!.legend.map((r) => (
@@ -309,11 +281,11 @@ export function ReaderVerses({
         <p className="py-8 text-center text-sm text-muted">
           No verse in that range.
         </p>
-      ) : reading ? (
+      ) : mode === "read" ? (
         <ReadingFlow verses={visible} />
       ) : (
         <section aria-label="Verses">
-          {attribution && (
+          {attribution && mode === "study" && (
             <p className="mb-1 px-3 text-xs text-muted">{attribution}</p>
           )}
           {visible.map((v, i) => {
@@ -330,9 +302,12 @@ export function ReaderVerses({
                 )}
                 <VerseRow
                   verse={v}
+                  words={wordsById?.[v.id]}
+                  showGloss={showGloss}
+                  translations={studyTranslations}
                   tajwid={active ? segmentsByKey[v.verse_key] : undefined}
                   ruleColors={active ? ruleColors : undefined}
-                  hidden={memorize && hideText}
+                  hidden={mode === "memorize" && hideText}
                   highlightWord={
                     highlight?.key === `${v.surah_number}-${v.number}`
                       ? highlight.word
@@ -418,8 +393,8 @@ function VerseRangeFilter({
 
   return (
     <form onSubmit={go} className="flex items-center gap-1.5">
-      <label htmlFor="verse-lookup" className="text-sm text-muted">
-        Verse
+      <label htmlFor="verse-lookup" className="sr-only">
+        Go to ayah
       </label>
       <input
         id="verse-lookup"
@@ -429,17 +404,14 @@ function VerseRangeFilter({
           setVal(e.target.value);
           setErr(false);
         }}
-        placeholder={`e.g. 5 or 3-9`}
+        placeholder="Ayah…"
         aria-label={`Look up a verse or range (1 to ${maxAyah})`}
         aria-invalid={err}
-        className={`w-28 rounded-lg border bg-surface px-2 py-1.5 text-sm text-fg focus:outline-none ${
+        className={`h-9 w-20 rounded-full border bg-surface px-3 text-sm text-fg placeholder:text-muted focus:outline-none ${
           err ? "border-danger" : "border-border focus:border-accent"
         }`}
       />
-      <button
-        type="submit"
-        className="rounded-lg border border-accent px-2.5 py-1.5 text-sm text-accent hover:bg-surface-2"
-      >
+      <button type="submit" className="sr-only">
         Go
       </button>
       {range && (
@@ -522,37 +494,6 @@ function HifzControls({
         />
         Hide text (tap a verse to reveal)
       </label>
-    </div>
-  );
-}
-
-// Play/pause the whole surah + pick a reciter. Lives inside the audio provider.
-function AudioControls() {
-  const { playing, currentId, playSurah, pause, reciterId, setReciterId } =
-    useReaderAudio();
-  const active = currentId !== null && playing;
-
-  return (
-    <div className="flex items-center gap-2">
-      <button
-        onClick={() => (active ? pause() : playSurah())}
-        className="rounded-lg border border-accent px-3 py-1.5 text-sm text-accent hover:bg-surface-2"
-        title={active ? "Pause recitation" : "Play the whole surah"}
-      >
-        {active ? "❚❚ Pause" : "▶ Play surah"}
-      </button>
-      <select
-        value={reciterId}
-        onChange={(e) => setReciterId(e.target.value)}
-        aria-label="Reciter"
-        className="rounded-lg border border-border bg-surface px-2 py-1.5 text-xs text-fg focus:border-accent focus:outline-none"
-      >
-        {RECITERS.map((r) => (
-          <option key={r.id} value={r.id}>
-            {r.name}
-          </option>
-        ))}
-      </select>
     </div>
   );
 }

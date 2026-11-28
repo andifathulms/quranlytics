@@ -7,6 +7,7 @@ import { Popover } from "@/components/ui/Popover";
 import { api } from "@/lib/api/client";
 import type { TajwidSegment, Verse, Word } from "@/lib/api/types";
 import { useAuth } from "@/lib/auth/AuthContext";
+import type { TranslationMode } from "@/lib/reader/ReaderSettings";
 
 import { AyahMarker } from "./AyahMarker";
 import { useReaderAudio } from "./ReaderAudio";
@@ -27,14 +28,25 @@ export function VerseRow({
   ruleColors,
   hidden = false,
   highlightWord,
+  words: wordsProp,
+  showGloss = false,
+  translations = "both",
 }: {
   verse: Verse;
+  /** Words preloaded for the whole surah (overrides lazy per-verse loading). */
+  words?: Word[];
+  /** Show a short English gloss under each word (study mode). */
+  showGloss?: boolean;
+  translations?: TranslationMode;
   tajwid?: TajwidSegment[];
   ruleColors?: Record<string, string>;
   hidden?: boolean;
   highlightWord?: string;
 }) {
-  const [words, setWords] = useState<Word[] | null>(verse.words ?? null);
+  const [words, setWords] = useState<Word[] | null>(wordsProp ?? verse.words ?? null);
+  useEffect(() => {
+    if (wordsProp) setWords(wordsProp);
+  }, [wordsProp]);
   const [activeId, setActiveId] = useState<number | null>(null);
   const [loading, setLoading] = useState(false);
   const anchorRef = useRef<HTMLButtonElement | null>(null);
@@ -89,8 +101,14 @@ export function VerseRow({
 
   const activeWord = words?.find((w) => w.id === activeId) ?? null;
 
-  const en = verse.translations.find((t) => t.language === "en");
-  const id = verse.translations.find((t) => t.language === "id");
+  const en =
+    translations === "en" || translations === "both"
+      ? verse.translations.find((t) => t.language === "en")
+      : undefined;
+  const id =
+    translations === "id" || translations === "both"
+      ? verse.translations.find((t) => t.language === "id")
+      : undefined;
 
   async function ensureWords() {
     if (words || loading) return;
@@ -130,6 +148,8 @@ export function VerseRow({
       <div
         dir="rtl"
         className={`quran-verse flex flex-wrap items-center justify-start gap-x-[0.28em] text-right transition ${
+          showGloss ? "gap-y-2" : ""
+        } ${
           concealed ? "select-none blur-md" : ""
         }`}
         aria-hidden={concealed}
@@ -157,12 +177,22 @@ export function VerseRow({
               }}
               aria-expanded={activeId === w.id}
               className={`rounded-md px-[0.06em] transition-colors hover:bg-waraq/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent aria-expanded:bg-waraq/20 aria-expanded:shadow-[inset_0_-2px_0_var(--color-gold)] ${
+                showGloss ? "inline-flex flex-col items-center" : ""
+              } ${
                 isHl(w) ? "bg-waraq/40 ring-1 ring-waraq" : ""
               }`}
             >
               <ArabicText className="quran-verse leading-loose">
                 {w.arabic}
               </ArabicText>
+              {showGloss && w.translation_en && (
+                <span
+                  dir="ltr"
+                  className="-mt-2 block max-w-[9rem] pb-1 text-center font-sans text-xs leading-tight text-muted"
+                >
+                  {w.translation_en}
+                </span>
+              )}
             </button>
           ))
         ) : (
@@ -192,7 +222,11 @@ export function VerseRow({
 
       {/* Translations — side by side. Translator attribution is shown once
           above the verse list, not repeated on every verse. */}
-      <div className="mt-3 grid grid-cols-1 gap-x-8 gap-y-2 md:grid-cols-2">
+      <div
+        className={`mt-3 grid grid-cols-1 gap-x-8 gap-y-2 ${
+          en && id ? "md:grid-cols-2" : ""
+        }`}
+      >
         {en && (
           <p className="translation text-fg" lang="en">
             {en.text}

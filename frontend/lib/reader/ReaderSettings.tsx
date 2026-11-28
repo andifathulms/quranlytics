@@ -13,6 +13,8 @@ import {
 // shared across every reader surface (surah, juzʾ, page). Kept separate from the
 // app theme (ThemeContext) because these are reading-specific.
 const KEY = "quranlytics:reader";
+// Pre-consolidation key for the tajwīd toggle; migrated on first load.
+const LEGACY_TAJWID_KEY = "quranlytics:tajwid";
 
 export const SCALE_MIN = 0.8;
 export const SCALE_MAX = 1.8;
@@ -31,6 +33,12 @@ interface ReaderSettingsApi {
   setTranslations: (m: TranslationMode) => void;
   playbackRate: number; // recitation speed
   setPlaybackRate: (n: number) => void;
+  studyTranslations: TranslationMode; // which translations to show verse by verse
+  setStudyTranslations: (m: TranslationMode) => void;
+  tajwid: boolean; // colour-code tajwīd rules (surah reader)
+  setTajwid: (on: boolean) => void;
+  wordByWord: boolean; // gloss under each word in study mode
+  setWordByWord: (on: boolean) => void;
 }
 
 interface Persisted {
@@ -38,6 +46,9 @@ interface Persisted {
   translations?: TranslationMode;
   showTranslation?: boolean; // legacy boolean — migrated to translations
   playbackRate?: number;
+  studyTranslations?: TranslationMode;
+  tajwid?: boolean;
+  wordByWord?: boolean;
 }
 
 const clampScale = (n: number) =>
@@ -53,11 +64,17 @@ export function ReaderSettingsProvider({
   const [arabicScale, setArabicScale] = useState(1);
   const [translations, setTranslationsState] = useState<TranslationMode>("off");
   const [playbackRate, setPlaybackRateState] = useState(1);
+  const [studyTranslations, setStudyTranslationsState] =
+    useState<TranslationMode>("both");
+  const [tajwid, setTajwidState] = useState(false);
+  const [wordByWord, setWordByWordState] = useState(false);
+  const [restored, setRestored] = useState(false);
 
   // Restore persisted preferences on mount.
   useEffect(() => {
     if (typeof window === "undefined") return;
     try {
+      if (window.localStorage.getItem(LEGACY_TAJWID_KEY) === "1") setTajwidState(true);
       const raw = window.localStorage.getItem(KEY);
       if (!raw) return;
       const p = JSON.parse(raw) as Persisted;
@@ -66,17 +83,35 @@ export function ReaderSettingsProvider({
       else if (typeof p.showTranslation === "boolean")
         setTranslationsState(p.showTranslation ? "both" : "off"); // migrate legacy
       if (typeof p.playbackRate === "number") setPlaybackRateState(p.playbackRate);
+      if (p.studyTranslations) setStudyTranslationsState(p.studyTranslations);
+      if (typeof p.tajwid === "boolean") setTajwidState(p.tajwid);
+      if (typeof p.wordByWord === "boolean") setWordByWordState(p.wordByWord);
     } catch {
       // ignore malformed storage
+    } finally {
+      setRestored(true);
     }
   }, []);
 
   // Persist whenever anything changes.
   useEffect(() => {
-    if (typeof window === "undefined") return;
-    const payload: Persisted = { arabicScale, translations, playbackRate };
-    window.localStorage.setItem(KEY, JSON.stringify(payload));
-  }, [arabicScale, translations, playbackRate]);
+    // Don't overwrite stored preferences with defaults before they're restored.
+    if (typeof window === "undefined" || !restored) return;
+    const payload: Persisted = {
+      arabicScale,
+      translations,
+      playbackRate,
+      studyTranslations,
+      tajwid,
+      wordByWord,
+    };
+    try {
+      window.localStorage.setItem(KEY, JSON.stringify(payload));
+      window.localStorage.removeItem(LEGACY_TAJWID_KEY);
+    } catch {
+      // storage unavailable (private mode) — preferences last for the session
+    }
+  }, [restored, arabicScale, translations, playbackRate, studyTranslations, tajwid, wordByWord]);
 
   // Expose the Arabic scale as a CSS variable so `.quran-verse` text resizes
   // everywhere without threading the value through every component.
@@ -97,6 +132,12 @@ export function ReaderSettingsProvider({
     [],
   );
   const setPlaybackRate = useCallback((n: number) => setPlaybackRateState(n), []);
+  const setStudyTranslations = useCallback(
+    (m: TranslationMode) => setStudyTranslationsState(m),
+    [],
+  );
+  const setTajwid = useCallback((on: boolean) => setTajwidState(on), []);
+  const setWordByWord = useCallback((on: boolean) => setWordByWordState(on), []);
 
   const api = useMemo<ReaderSettingsApi>(
     () => ({
@@ -107,8 +148,20 @@ export function ReaderSettingsProvider({
       setTranslations,
       playbackRate,
       setPlaybackRate,
+      studyTranslations,
+      setStudyTranslations,
+      tajwid,
+      setTajwid,
+      wordByWord,
+      setWordByWord,
     }),
     [
+      studyTranslations,
+      setStudyTranslations,
+      tajwid,
+      setTajwid,
+      wordByWord,
+      setWordByWord,
       arabicScale,
       incScale,
       decScale,

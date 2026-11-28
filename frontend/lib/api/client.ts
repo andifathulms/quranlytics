@@ -75,10 +75,17 @@ export const api = {
 
   getSurah: (number: number) => request<Surah>(`/surahs/${number}/`),
 
-  getSurahVerses: (number: number, order: "mushaf" | "revelation" = "mushaf") =>
-    request<Verse[]>(
-      `/surahs/${number}/verses/${order === "revelation" ? "?order=revelation" : ""}`,
-    ),
+  getSurahVerses: (
+    number: number,
+    order: "mushaf" | "revelation" = "mushaf",
+    opts: { words?: boolean } = {},
+  ) => {
+    const qs = new URLSearchParams();
+    if (order === "revelation") qs.set("order", "revelation");
+    if (opts.words) qs.set("words", "1");
+    const q = qs.toString();
+    return request<Verse[]>(`/surahs/${number}/verses/${q ? `?${q}` : ""}`);
+  },
 
   getVerse: (id: number) => request<Verse>(`/verses/${id}/`),
 

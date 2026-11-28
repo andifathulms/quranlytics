@@ -1,12 +1,12 @@
 "use client";
 
-import { RECITERS } from "@/lib/audio";
 import { useFullscreen } from "@/lib/hooks/useFullscreen";
 import { usePersistentToggle } from "@/lib/hooks/usePersistentToggle";
+import { useReaderSettings } from "@/lib/reader/ReaderSettings";
 import type { Verse } from "@/lib/api/types";
 
-import { ReaderAudioProvider, useReaderAudio } from "./ReaderAudio";
-import { ReaderSettingsSheet } from "./ReaderSettingsSheet";
+import { ReaderAudioProvider } from "./ReaderAudio";
+import { ReaderBar, type ReaderMode } from "./ReaderBar";
 import { READING_MODE_KEY, ReadingFlow } from "./ReadingFlow";
 import { VerseRow } from "./VerseRow";
 
@@ -20,80 +20,31 @@ export function SpanReader({
   verses: Verse[];
   label?: string;
 }) {
-  const [reading, toggleReading] = usePersistentToggle(READING_MODE_KEY);
+  const [reading, , setReading] = usePersistentToggle(READING_MODE_KEY);
   const fs = useFullscreen();
+  const { studyTranslations } = useReaderSettings();
+  const mode: ReaderMode = reading ? "read" : "study";
 
   return (
     <ReaderAudioProvider verses={verses}>
       <div ref={fs.ref} className="reader-immersive">
-      <div className="mb-4 flex flex-wrap items-center gap-2 border-b border-border pb-3">
-        <AudioControls label={label} />
-        <button
-          onClick={toggleReading}
-          aria-pressed={reading}
-          className={`rounded-lg border px-3 py-1.5 text-sm transition-colors ${
-            reading
-              ? "border-waraq bg-waraq/15 text-gold-ink"
-              : "border-border text-muted hover:text-fg"
-          }`}
-        >
-          📖 Reading mode {reading ? "on" : "off"}
-        </button>
-        <ReaderSettingsSheet />
-        {fs.supported && (
-          <button
-            onClick={fs.toggle}
-            aria-pressed={fs.active}
-            className={`rounded-lg border px-3 py-1.5 text-sm transition-colors ${
-              fs.active
-                ? "border-waraq bg-waraq/15 text-gold-ink"
-                : "border-border text-muted hover:text-fg"
-            }`}
-            title="Distraction-free reading"
-          >
-            ⤢ {fs.active ? "Exit" : "Immersive"}
-          </button>
+        <ReaderBar
+          mode={mode}
+          modes={["read", "study"]}
+          onModeChange={(m) => setReading(m === "read")}
+          fullscreen={fs}
+          playLabel={label}
+        />
+        {reading ? (
+          <ReadingFlow verses={verses} />
+        ) : (
+          <section aria-label="Verses">
+            {verses.map((v) => (
+              <VerseRow key={v.id} verse={v} translations={studyTranslations} />
+            ))}
+          </section>
         )}
       </div>
-      {reading ? (
-        <ReadingFlow verses={verses} />
-      ) : (
-        <section>
-          {verses.map((v) => (
-            <VerseRow key={v.id} verse={v} />
-          ))}
-        </section>
-      )}
-      </div>
     </ReaderAudioProvider>
-  );
-}
-
-function AudioControls({ label }: { label: string }) {
-  const { playing, currentId, playSurah, pause, reciterId, setReciterId } =
-    useReaderAudio();
-  const active = currentId !== null && playing;
-  return (
-    <div className="flex items-center gap-2">
-      <button
-        onClick={() => (active ? pause() : playSurah())}
-        className="rounded-lg border border-accent px-3 py-1.5 text-sm text-accent hover:bg-surface-2"
-        title={active ? "Pause recitation" : `Play the whole ${label}`}
-      >
-        {active ? "❚❚ Pause" : `▶ Play ${label}`}
-      </button>
-      <select
-        value={reciterId}
-        onChange={(e) => setReciterId(e.target.value)}
-        aria-label="Reciter"
-        className="rounded-lg border border-border bg-surface px-2 py-1.5 text-xs text-fg focus:border-accent focus:outline-none"
-      >
-        {RECITERS.map((r) => (
-          <option key={r.id} value={r.id}>
-            {r.name}
-          </option>
-        ))}
-      </select>
-    </div>
   );
 }

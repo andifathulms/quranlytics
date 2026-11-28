@@ -7,7 +7,7 @@ import { useCallback, useEffect, useState } from "react";
 export function usePersistentToggle(
   key: string,
   initial = false,
-): [boolean, () => void] {
+): [boolean, () => void, (next: boolean) => void] {
   const [value, setValue] = useState(initial);
 
   useEffect(() => {
@@ -26,5 +26,17 @@ export function usePersistentToggle(
     });
   }, [key]);
 
-  return [value, toggle];
+  const set = useCallback(
+    (next: boolean) => {
+      setValue(next);
+      try {
+        window.localStorage.setItem(key, next ? "1" : "0");
+      } catch {
+        // storage unavailable — keep the in-memory value
+      }
+    },
+    [key],
+  );
+
+  return [value, toggle, set];
 }

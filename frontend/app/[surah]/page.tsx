@@ -77,7 +77,15 @@ export default async function SurahPage({
         </div>
       )}
 
-      <ReaderVerses surahId={number} verses={verses} />
+      <ReaderVerses
+        surahId={number}
+        verses={verses}
+        title={
+          <span className="font-display text-base font-semibold">
+            {surah.name_transliteration}
+          </span>
+        }
+      />
     </div>
   );
 }
