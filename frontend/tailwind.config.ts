@@ -1,5 +1,20 @@
 import type { Config } from "tailwindcss";
 
+// Theme tokens are CSS variables holding hex colours, so Tailwind can't add
+// alpha itself. With an opacity modifier, mix the variable with transparent
+// instead; without one, use the variable as-is.
+// (Tailwind supports colour functions at runtime; its types don't declare
+// them, hence the cast.)
+function token(cssVar: string): string {
+  const fn = ({ opacityValue }: { opacityValue?: string }) =>
+    // Plain utilities (no /NN) receive Tailwind's own --tw-*-opacity variable:
+    // keep those as a bare var() so they work even without color-mix support.
+    opacityValue === undefined || opacityValue === "1" || opacityValue.startsWith("var(--tw-")
+      ? `var(${cssVar})`
+      : `color-mix(in srgb, var(${cssVar}) calc(${opacityValue} * 100%), transparent)`;
+  return fn as unknown as string;
+}
+
 // Palette from PRD §7 — "Illuminated Manuscript meets Data Dashboard".
 const config: Config = {
   darkMode: "class",
@@ -19,18 +34,19 @@ const config: Config = {
         emerald: "#2ECC71", // positive data, found patterns
 
         // Semantic tokens — resolve to light/dark automatically via CSS vars.
-        bg: "var(--color-bg)",
-        surface: "var(--color-surface)",
-        "surface-2": "var(--color-surface-2)",
-        border: "var(--color-border)",
-        fg: "var(--color-fg)",
-        muted: "var(--color-muted)",
-        accent: "var(--color-accent)",
-        gold: "var(--color-gold)",
-        "gold-ink": "var(--color-gold-ink)", // gold for text (AA contrast)
-        positive: "var(--color-positive)",
-        "positive-ink": "var(--color-positive-ink)", // green for text (AA contrast)
-        danger: "var(--color-danger)",
+        // token() makes opacity modifiers (bg-accent/15, border-gold/40) work.
+        bg: token("--color-bg"),
+        surface: token("--color-surface"),
+        "surface-2": token("--color-surface-2"),
+        border: token("--color-border"),
+        fg: token("--color-fg"),
+        muted: token("--color-muted"),
+        accent: token("--color-accent"),
+        gold: token("--color-gold"),
+        "gold-ink": token("--color-gold-ink"),
+        positive: token("--color-positive"),
+        "positive-ink": token("--color-positive-ink"),
+        danger: token("--color-danger"),
       },
       ringColor: {
         DEFAULT: "var(--color-accent)",
